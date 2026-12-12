@@ -748,26 +748,40 @@
             }
 
             .modal-content img {
-                max-width: 100mm !important;
+                max-width: 40mm !important;
                 height: auto !important;
+                margin-bottom: 1mm !important;
             }
 
             .modal-content h1, .modal-content h2, .modal-content h3, .modal-content h4 {
-                margin: 2mm 0 !important;
-                font-size: 12px !important;
+                margin: 0.5mm 0 !important;
+                font-size: 9px !important;
                 padding: 0 !important;
+                font-weight: bold !important;
             }
 
             .modal-content p, .modal-content td {
-                margin: 1mm 0 !important;
-                padding: 2mm 0 !important;
-                font-size: 11px !important;
-                line-height: 1.1 !important;
+                margin: 0 !important;
+                padding: 0.5mm 0 !important;
+                font-size: 8px !important;
+                line-height: 1 !important;
             }
 
             .modal-content table {
-                font-size: 10px !important;
-                margin: 2mm 0 !important;
+                font-size: 7px !important;
+                margin: 0.5mm 0 !important;
+                border-collapse: collapse !important;
+                width: 100% !important;
+            }
+
+            .modal-content tbody tr, .modal-content thead tr {
+                page-break-inside: avoid !important;
+                margin: 0 !important;
+            }
+
+            .modal-content td, .modal-content th {
+                padding: 0.5mm !important;
+                margin: 0 !important;
             }
 
             .modal-close {
