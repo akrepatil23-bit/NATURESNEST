@@ -3665,8 +3665,8 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                             <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
                                 <span class="badge badge-info">${b.status}</span>
                                 <span class="badge" style="background: rgba(${paymentStatus.color === 'var(--success)' ? '39,174,96' : paymentStatus.color === 'var(--warning)' ? '243,156,18' : '231,76,60'}, 0.15); color: ${paymentStatus.color};">${paymentStatus.status}</span>
-                                <button class="btn btn-secondary btn-small" onclick="generateAdvanceVoucher('${b.id}')">🎫 Voucher</button>
-                                <button class="btn btn-secondary btn-small" onclick="generateInvoice('${b.id}')">📄 Invoice</button>
+                                <button class="btn btn-secondary btn-small" onclick="generateAdvanceVoucher('${b.id}'); switchTab('payments');">🎫 Voucher</button>
+                                <button class="btn btn-secondary btn-small" onclick="generateInvoice('${b.id}'); switchTab('payments');">📄 Invoice</button>
                                 <button class="btn btn-danger btn-small" onclick="deleteBooking('${b.id}')">Delete</button>
                             </div>
                         </div>
