@@ -141,7 +141,66 @@
             background: var(--primary-dark);
         }
 
-        /* MOBILE RESPONSIVENESS */
+        .month-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .month-nav button {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .month-nav button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .month-display {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .expense-category-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .category-box {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.08) 0%, rgba(46, 204, 113, 0.03) 100%);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .category-amount {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
         @media (max-width: 768px) {
             .nav {
                 flex-wrap: wrap;
@@ -214,6 +273,14 @@
             .pin-display {
                 font-size: 2rem;
             }
+
+            .month-nav {
+                flex-wrap: wrap;
+            }
+
+            .expense-category-row {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 480px) {
@@ -241,6 +308,14 @@
             .pin-btn {
                 padding: 0.8rem;
                 font-size: 1.2rem;
+            }
+
+            .month-nav {
+                flex-direction: column;
+            }
+
+            .month-display {
+                min-width: auto;
             }
         }
 
@@ -604,53 +679,6 @@
             box-shadow: 0 6px 20px rgba(30, 113, 69, 0.3);
         }
 
-        .invoice-preview {
-            background: var(--white);
-            padding: 3rem;
-            border-radius: 12px;
-            box-shadow: var(--shadow-lg);
-            margin-top: 2rem;
-            border: 1px solid var(--light-gray);
-        }
-
-        .invoice-header {
-            text-align: center;
-            margin-bottom: 2.5rem;
-            border-bottom: 3px solid var(--primary);
-            padding-bottom: 2rem;
-        }
-
-        .invoice-header h1 {
-            font-size: 2.2rem;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .invoice-header h2 {
-            font-size: 1.5rem;
-            color: var(--text);
-            margin-bottom: 1rem;
-        }
-
-        .invoice-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.8rem 0;
-            border-bottom: 1px solid var(--light-gray);
-        }
-
-        .invoice-total {
-            display: flex;
-            justify-content: space-between;
-            padding: 1.5rem 0;
-            border-top: 2px solid var(--primary);
-            border-bottom: 2px solid var(--primary);
-            font-weight: 700;
-            font-size: 1.2rem;
-            margin: 1.5rem 0;
-            color: var(--primary);
-        }
-
         .summary-box {
             background: linear-gradient(135deg, #fff3cd 0%, #fff8e7 100%);
             border-left: 5px solid var(--warning);
@@ -694,12 +722,6 @@
             opacity: 0.5;
         }
 
-        .table-actions {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
         @media (max-width: 1024px) {
             .form-row.three {
                 grid-template-columns: 1fr 1fr;
@@ -714,7 +736,6 @@
             .nav { gap: 0.3rem; padding: 1rem; }
             .nav-btn { padding: 0.5rem 0.9rem; font-size: 0.85rem; }
             .table th, .table td { padding: 0.75rem 0.5rem; font-size: 0.85rem; }
-            .invoice-preview { padding: 1.5rem; }
         }
 
         @media print {
@@ -758,11 +779,8 @@
             <div style="text-align: right;">
                 <p style="margin-bottom: 0.5rem;"><strong id="userInfo">User</strong> | <small id="syncStatus" style="font-size: 0.85rem;">Loading...</small></p>
                 <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
-                    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;">📥 Import</button>
-                    <button class="btn btn-secondary" onclick="exportDataAsJSON()" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;">📤 Export</button>
                     <button class="btn btn-secondary" onclick="logout()" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;">Logout</button>
                 </div>
-                <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importDataFromJSON(this.files[0])">
             </div>
         </header>
 
@@ -770,6 +788,7 @@
             <button class="nav-btn active" onclick="switchTab('dashboard')">📊 Dashboard</button>
             <button class="nav-btn" onclick="switchTab('bookings')">📅 Bookings</button>
             <button class="nav-btn" onclick="switchTab('invoices')">📄 Invoices</button>
+            <button class="nav-btn" onclick="switchTab('payments')">💳 Payments</button>
             <button class="nav-btn" onclick="switchTab('properties')">🏠 Properties</button>
             <button class="nav-btn" onclick="switchTab('staff')">👥 Staff</button>
             <button class="nav-btn" onclick="switchTab('expenses')">💸 Expenses</button>
@@ -827,6 +846,25 @@
                     </div>
                 </div>
 
+                <!-- UPCOMING BOOKINGS - MOVED TO TOP -->
+                <div class="card" style="border: 2px solid var(--warning); background: linear-gradient(135deg, rgba(243, 156, 18, 0.03) 0%, rgba(243, 156, 18, 0.05) 100%);">
+                    <div class="card-header">
+                        <h2 style="color: var(--warning);">🚨 📋 Upcoming Check-ins (Next 7 Days)</h2>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Check-in</th>
+                                <th>Properties</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="upcomingCheckinsTable"></tbody>
+                    </table>
+                </div>
+
                 <div class="card">
                     <div class="card-header">
                         <h2>🏢 Financial Summary (Property-wise)</h2>
@@ -843,24 +881,6 @@
                             </tr>
                         </thead>
                         <tbody id="financialSummaryTable"></tbody>
-                    </table>
-                </div>
-
-                <div class="card">
-                    <div class="card-header">
-                        <h2>📋 Upcoming Check-ins</h2>
-                    </div>
-                    <table class="table">
-                        <thead>
-                            <tr>
-                                <th>Booking ID</th>
-                                <th>Customer</th>
-                                <th>Check-in</th>
-                                <th>Properties</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="upcomingCheckinsTable"></tbody>
                     </table>
                 </div>
 
@@ -918,23 +938,25 @@
                         </div>
 
                         <h3>📍 Check-in & Check-out</h3>
-                        <div class="form-row three">
+                        <div class="form-row">
                             <div class="form-group">
                                 <label>Check-in Date *</label>
                                 <input type="date" id="bookingCheckInDate" required>
                             </div>
                             <div class="form-group">
-                                <label>Check-in Time</label>
-                                <input type="time" id="bookingCheckInTime">
-                            </div>
-                            <div class="form-group">
-                                <label>Check-out Time</label>
-                                <input type="time" id="bookingCheckOutTime">
+                                <label>Check-in Time *</label>
+                                <input type="time" id="bookingCheckInTime" required>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label>Check-out Date *</label>
-                            <input type="date" id="bookingCheckOutDate" required>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Check-out Date *</label>
+                                <input type="date" id="bookingCheckOutDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Check-out Time *</label>
+                                <input type="time" id="bookingCheckOutTime" required>
+                            </div>
                         </div>
 
                         <h3>💰 Pricing (Per Person Per Night)</h3>
@@ -990,7 +1012,7 @@
             <div id="invoices" class="tab-content">
                 <div class="card">
                     <div class="card-header">
-                        <h2>📄 Invoice Management</h2>
+                        <h2>📄 Invoices (Auto-generated from Bookings)</h2>
                     </div>
                     <table class="table">
                         <thead>
@@ -1007,6 +1029,220 @@
                     </table>
                 </div>
                 <div id="invoicePreview" class="invoice-preview hidden"></div>
+                        <h3>Company Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Company Name</label>
+                                <input type="text" id="settingsCompanyName" value="Nature's Nest Wada">
+                            </div>
+                            <div class="form-group">
+                                <label>GST Number</label>
+                                <input type="text" id="settingsGSTNumber" value="27EHTPA7875K1ZG">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="settingsAddress" value="At. Amgaon, Tal. Wada, Dist. Palghar, Pin. 421303">
+                        </div>
+
+                        <h3>Bank Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Account Name</label>
+                                <input type="text" id="settingsAccountName" value="NATURES NEST WADA">
+                            </div>
+                            <div class="form-group">
+                                <label>Account Number</label>
+                                <input type="text" id="settingsAccountNo" value="50200010608232">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>IFSC Code</label>
+                                <input type="text" id="settingsIFSC" value="HDFC0002246">
+                            </div>
+                            <div class="form-group">
+                                <label>Bank Name</label>
+                                <input type="text" id="settingsBankName" value="HDFC BANK">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Branch Name</label>
+                            <input type="text" id="settingsBranch" value="WADA">
+                        </div>
+
+                        <h3>Tax Settings</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Default GST Rate (%)</label>
+                                <input type="number" id="settingsDefaultGST" value="5" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label>Place of Supply</label>
+                                <input type="text" id="settingsPlaceOfSupply" value="27-Maharashtra">
+                            </div>
+                        </div>
+
+                        <h3>Cancellation Policy</h3>
+                        <div class="form-group">
+                            <label>Policy Text</label>
+                            <textarea id="settingsCancellationPolicy" style="height: 100px;">21 DAYS - 25% CANCELLATION CHARGED
+15 DAYS - 50% CANCELLATION CHARGED
+7 DAYS - 75% CANCELLATION CHARGED
+0-6 DAYS - 100% CANCELLATION CHARGED</textarea>
+                        </div>
+
+                        <h3>Payment Terms</h3>
+                        <div class="form-group">
+                            <label>Terms Text</label>
+                            <textarea id="settingsPaymentTerms" style="height: 80px;">Payment is due within 30 days from the invoice date. For early payment, please contact our office. For cancellation, please refer to our cancellation policy.</textarea>
+                        </div>
+
+                        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                            <button class="btn btn-primary" onclick="saveInvoiceSettings()">✓ Save Settings</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INVOICE PREVIEW (Hidden) -->
+                <div id="invoicePreviewContainer" class="hidden"></div>
+            </div>
+
+            <!-- PAYMENTS -->
+            <div id="payments" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>💳 Payment Tracking</h2>
+                        <button class="btn btn-primary" onclick="togglePaymentForm()">+ Record Payment</button>
+                    </div>
+                    <div id="paymentForm" class="form-section hidden">
+                        <h3>📝 Record Payment</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Booking ID *</label>
+                                <select id="paymentBookingId" required>
+                                    <option value="">Select Booking</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Payment Amount *</label>
+                                <input type="number" id="paymentAmount" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Payment Date *</label>
+                                <input type="date" id="paymentDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Payment Method *</label>
+                                <select id="paymentMethod" required>
+                                    <option value="">Select Method</option>
+                                    <option>Cash</option>
+                                    <option>Bank Transfer</option>
+                                    <option>Cheque</option>
+                                    <option>UPI</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Notes/Reference</label>
+                            <input type="text" id="paymentNotes" placeholder="e.g., Reference #, Transaction ID">
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" onclick="recordPayment()">✓ Record Payment</button>
+                            <button class="btn btn-secondary" onclick="togglePaymentForm()">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div class="summary-box">
+                        💰 Total Collected: ₹<span id="totalPaymentsCollected">0.00</span> | Pending: ₹<span id="totalPaymentsPending">0.00</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📊 Payment Summary by Booking</h2>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Total</th>
+                                <th>Advance</th>
+                                <th>Collected</th>
+                                <th>Balance Due</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentSummaryTable"></tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>💰 Payment Method Summary</h2>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                        <div style="background: linear-gradient(135deg, #d4edda 0%, #e8f5e9 100%); padding: 1.5rem; border-radius: 8px; border-left: 5px solid var(--success);">
+                            <div style="color: var(--success); font-size: 0.9rem; text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem;">💵 Cash Collected</div>
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--success);">₹<span id="totalCashCollected">0.00</span></div>
+                            <div style="color: #666; font-size: 0.85rem; margin-top: 0.5rem;" id="cashTransactionCount">0 transactions</div>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #cfe9f3 0%, #e3f2fd 100%); padding: 1.5rem; border-radius: 8px; border-left: 5px solid var(--secondary);">
+                            <div style="color: var(--secondary); font-size: 0.9rem; text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem;">🏦 Bank Transfers</div>
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--secondary);">₹<span id="totalBankCollected">0.00</span></div>
+                            <div style="color: #666; font-size: 0.85rem; margin-top: 0.5rem;" id="bankTransactionCount">0 transactions</div>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #fff3cd 0%, #fff8e7 100%); padding: 1.5rem; border-radius: 8px; border-left: 5px solid var(--warning);">
+                            <div style="color: var(--warning); font-size: 0.9rem; text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem;">💳 Other Methods</div>
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--warning);">₹<span id="totalOtherCollected">0.00</span></div>
+                            <div style="color: #666; font-size: 0.85rem; margin-top: 0.5rem;" id="otherTransactionCount">0 transactions</div>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, #e8daef 0%, #f3e5f5 100%); padding: 1.5rem; border-radius: 8px; border-left: 5px solid var(--primary); grid-column: 1 / -1;">
+                            <div style="color: var(--primary); font-size: 0.9rem; text-transform: uppercase; font-weight: 700; margin-bottom: 0.5rem;">📊 Total Collected</div>
+                            <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary);">₹<span id="totalAllCollected">0.00</span></div>
+                            <div style="color: #666; font-size: 0.85rem; margin-top: 0.5rem;" id="totalTransactionCount">0 total transactions</div>
+                        </div>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Payment Method</th>
+                                <th>Amount</th>
+                                <th>Transaction Count</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentMethodBreakdown"></tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🔍 Payment History (All Transactions)</h2>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentHistoryTable"></tbody>
+                    </table>
+                </div>
+
+                <div id="advanceVoucherPreview" class="hidden"></div>
             </div>
 
             <!-- PROPERTIES -->
@@ -1121,10 +1357,64 @@
                                 <th>Role</th>
                                 <th>Wage Type</th>
                                 <th>Amount</th>
-                                <th>Status</th>
+                                <th>Attendance</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody id="staffList"></tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📅 Attendance Tracker</h2>
+                        <button class="btn btn-primary" onclick="toggleAttendanceForm()">+ Mark Attendance</button>
+                    </div>
+                    <div id="attendanceForm" class="form-section hidden">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Select Staff *</label>
+                                <select id="attendanceStaff" required>
+                                    <option value="">Choose Staff</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Date *</label>
+                                <input type="date" id="attendanceDate" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Status *</label>
+                                <select id="attendanceStatus" required>
+                                    <option value="">Select Status</option>
+                                    <option>Present</option>
+                                    <option>Absent</option>
+                                    <option>Half Day</option>
+                                    <option>Leave</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Notes (Optional)</label>
+                                <input type="text" id="attendanceNotes" placeholder="e.g., Medical leave">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn btn-primary" onclick="createAttendance()">✓ Mark</button>
+                            <button class="btn btn-secondary" onclick="toggleAttendanceForm()">Cancel</button>
+                        </div>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Staff</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceList"></tbody>
                     </table>
                 </div>
 
@@ -1134,7 +1424,7 @@
                     </div>
                     <div class="form-group" style="max-width: 300px;">
                         <label>Select Month</label>
-                        <input type="month" id="salaryMonth" value="2024-12" onchange="calculateMonthlySalaries()">
+                        <input type="month" id="salaryMonth" value="2026-12" onchange="calculateMonthlySalaries()">
                     </div>
                     <table class="table">
                         <thead>
@@ -1152,7 +1442,7 @@
                 </div>
             </div>
 
-            <!-- EXPENSES -->
+            <!-- EXPENSES - WITH MONTHLY SUMMARY -->
             <div id="expenses" class="tab-content">
                 <div class="card">
                     <div class="card-header">
@@ -1160,15 +1450,19 @@
                         <button class="btn btn-primary" onclick="toggleExpenseForm()">+ Add Expense</button>
                     </div>
                     <div id="expenseForm" class="form-section hidden">
+                        <h3>📋 Expense Details</h3>
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Category *</label>
                                 <select id="expenseCategory" required>
                                     <option value="">Select Category</option>
-                                    <option>Maintenance</option>
-                                    <option>Utilities</option>
-                                    <option>Supplies</option>
-                                    <option>Cleaning</option>
+                                    <option>Grocery</option>
+                                    <option>Dairy (Milk, Paneer, Cheese)</option>
+                                    <option>Vegetables</option>
+                                    <option>Gas</option>
+                                    <option>Diesel</option>
+                                    <option>Light Bill</option>
+                                    <option>WiFi</option>
                                     <option>Other</option>
                                 </select>
                             </div>
@@ -1183,12 +1477,21 @@
                                 <input type="date" id="expenseDate" required>
                             </div>
                             <div class="form-group">
-                                <label>Status</label>
-                                <select id="expenseStatus">
-                                    <option>Paid</option>
-                                    <option>Outstanding</option>
+                                <label>Payment Method *</label>
+                                <select id="expensePaymentMethod" required>
+                                    <option value="">Select Payment Method</option>
+                                    <option>Bank Transfer</option>
+                                    <option>Cash</option>
+                                    <option>Petty Cash</option>
                                 </select>
                             </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="expenseStatus">
+                                <option>Paid</option>
+                                <option>Outstanding</option>
+                            </select>
                         </div>
                         <div style="display: flex; gap: 1rem;">
                             <button class="btn btn-primary" onclick="createExpense()">✓ Add Expense</button>
@@ -1204,10 +1507,39 @@
                                 <th>Date</th>
                                 <th>Category</th>
                                 <th>Amount</th>
+                                <th>Payment Method</th>
                                 <th>Status</th>
                             </tr>
                         </thead>
                         <tbody id="expensesList"></tbody>
+                    </table>
+                </div>
+
+                <!-- MONTHLY EXPENSE SUMMARY -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📅 Monthly Expense Summary</h2>
+                    </div>
+
+                    <div class="month-nav">
+                        <button onclick="previousExpenseMonth()">◀ Previous</button>
+                        <div class="month-display" id="expenseMonthDisplay">December 2026</div>
+                        <button onclick="nextExpenseMonth()">Next ▶</button>
+                    </div>
+
+                    <div id="monthlySummaryContent" style="margin-bottom: 2rem;">
+                        <!-- Summary will be rendered here -->
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Payment Method Count</th>
+                            </tr>
+                        </thead>
+                        <tbody id="monthlyExpenseTable"></tbody>
                     </table>
                 </div>
             </div>
@@ -1282,6 +1614,7 @@
         // LOGIN MANAGEMENT
         let currentUser = null;
         let enteredPin = '';
+        let currentExpenseMonth = new Date(2026, 11, 1); // December 2026
 
         const staffDatabase = {
             '1234': { name: 'Manager', role: 'manager' },
@@ -1321,6 +1654,7 @@
             document.getElementById('mainApp').style.display = 'block';
             document.getElementById('userInfo').textContent = currentUser.name + ' (' + currentUser.role + ')';
             updateDashboard();
+            renderMonthlySummary();
         }
 
         function logout() {
@@ -1343,12 +1677,109 @@
             ],
             bookings: [],
             staff: [],
+            attendance: [],
             expenses: [],
             pettyCash: [],
+            payments: [],
+            invoices: [],
+            settings: {
+                companyName: "Nature's Nest Wada",
+                gstNumber: "27EHTPA7875K1ZG",
+                address: "At. Amgaon, Tal. Wada, Dist. Palghar, Pin. 421303",
+                accountName: "NATURES NEST WADA",
+                accountNo: "50200010608232",
+                ifscCode: "HDFC0002246",
+                bankName: "HDFC BANK",
+                branch: "WADA",
+                defaultGST: 5,
+                placeOfSupply: "27-Maharashtra"
+            },
             nextBookingNum: 1000,
+            nextInvoiceNum: 1,
             selectedProperties: {},
             lastSaved: null
         };
+
+        // EXPENSE MONTH NAVIGATION
+        function getMonthString(date) {
+            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+            return months[date.getMonth()] + ' ' + date.getFullYear();
+        }
+
+        function previousExpenseMonth() {
+            currentExpenseMonth.setMonth(currentExpenseMonth.getMonth() - 1);
+            renderMonthlySummary();
+        }
+
+        function nextExpenseMonth() {
+            currentExpenseMonth.setMonth(currentExpenseMonth.getMonth() + 1);
+            renderMonthlySummary();
+        }
+
+        function renderMonthlySummary() {
+            const monthStr = getMonthString(currentExpenseMonth);
+            document.getElementById('expenseMonthDisplay').textContent = monthStr;
+
+            const targetMonth = currentExpenseMonth.getMonth();
+            const targetYear = currentExpenseMonth.getFullYear();
+
+            const monthExpenses = db.expenses.filter(e => {
+                const expDate = new Date(e.date);
+                return expDate.getMonth() === targetMonth && expDate.getFullYear() === targetYear;
+            });
+
+            const categoryBreakdown = {};
+            const categories = ['Grocery', 'Dairy (Milk, Paneer, Cheese)', 'Vegetables', 'Gas', 'Diesel', 'Light Bill', 'WiFi', 'Other'];
+
+            categories.forEach(cat => {
+                categoryBreakdown[cat] = {
+                    amount: 0,
+                    bankTransfer: 0,
+                    cash: 0,
+                    pettyCash: 0
+                };
+            });
+
+            monthExpenses.forEach(e => {
+                const cat = e.category || 'Other';
+                if (!categoryBreakdown[cat]) {
+                    categoryBreakdown[cat] = { amount: 0, bankTransfer: 0, cash: 0, pettyCash: 0 };
+                }
+                categoryBreakdown[cat].amount += e.amount;
+
+                const paymentMethod = e.paymentMethod || 'Cash';
+                if (paymentMethod === 'Bank Transfer') categoryBreakdown[cat].bankTransfer++;
+                else if (paymentMethod === 'Cash') categoryBreakdown[cat].cash++;
+                else if (paymentMethod === 'Petty Cash') categoryBreakdown[cat].pettyCash++;
+            });
+
+            const totalMonthlyExpense = monthExpenses.reduce((sum, e) => sum + e.amount, 0);
+
+            const summaryHtml = `
+                <div class="info-box" style="border-left: 5px solid var(--primary); background: linear-gradient(135deg, #d1ecf1 0%, #e1f5fe 100%); color: #0c5460;">
+                    <strong>Month:</strong> ${monthStr} |
+                    <strong>Total Expenses:</strong> ₹${totalMonthlyExpense.toFixed(2)} |
+                    <strong>Transactions:</strong> ${monthExpenses.length}
+                </div>
+            `;
+
+            document.getElementById('monthlySummaryContent').innerHTML = summaryHtml;
+
+            const tableHtml = categories.map(cat => {
+                const data = categoryBreakdown[cat];
+                const paymentMethodText = `Bank: ${data.bankTransfer}, Cash: ${data.cash}, Petty Cash: ${data.pettyCash}`;
+                return `
+                    <tr>
+                        <td><strong>${cat}</strong></td>
+                        <td>₹${data.amount.toFixed(2)}</td>
+                        <td>${paymentMethodText}</td>
+                    </tr>
+                `;
+            }).filter(html => categoryBreakdown[categories[categories.indexOf(html.match(/>(.*?)<\/strong>/)[1])]].amount > 0).join('');
+
+            const noDataHtml = tableHtml || '<tr><td colspan="3" style="text-align: center; padding: 2rem;">No expenses for this month</td></tr>';
+            document.getElementById('monthlyExpenseTable').innerHTML = noDataHtml;
+        }
 
         // DATA PERSISTENCE & SYNC
         function saveToLocalStorage() {
@@ -1377,35 +1808,6 @@
             return false;
         }
 
-        function exportDataAsJSON() {
-            const dataStr = JSON.stringify(db, null, 2);
-            const dataBlob = new Blob([dataStr], { type: 'application/json' });
-            const url = URL.createObjectURL(dataBlob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `nature-nest-backup-${new Date().toISOString().split('T')[0]}.json`;
-            link.click();
-            URL.revokeObjectURL(url);
-            updateSyncStatus('✓ Exported to file', 'success');
-        }
-
-        function importDataFromJSON(file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const imported = JSON.parse(e.target.result);
-                    Object.assign(db, imported);
-                    saveToLocalStorage();
-                    updateDashboard();
-                    renderBookings();
-                    updateSyncStatus('✓ Imported successfully', 'success');
-                } catch (err) {
-                    alert('Invalid file format');
-                    updateSyncStatus('✗ Import failed', 'error');
-                }
-            };
-            reader.readAsText(file);
-        }
 
         function updateSyncStatus(message, status) {
             const syncEl = document.getElementById('syncStatus');
@@ -1415,7 +1817,6 @@
             }
         }
 
-        // Load data on page load
         function initializeApp() {
             loadFromLocalStorage();
             if (currentUser) updateDashboard();
@@ -1430,10 +1831,230 @@
             if (tab === 'dashboard') updateDashboard();
             if (tab === 'bookings') renderBookings();
             if (tab === 'invoices') renderInvoices();
+            if (tab === 'payments') renderPaymentSummary();
             if (tab === 'properties') renderProperties();
             if (tab === 'staff') renderStaff();
-            if (tab === 'expenses') renderExpenses();
+            if (tab === 'expenses') { renderExpenses(); renderMonthlySummary(); }
             if (tab === 'pettycash') renderPettyCash();
+        }
+
+        // PAYMENTS
+        function togglePaymentForm() {
+            document.getElementById('paymentForm').classList.toggle('hidden');
+            updatePaymentBookingDropdown();
+        }
+
+        function updatePaymentBookingDropdown() {
+            const select = document.getElementById('paymentBookingId');
+            const options = db.bookings.map(b => `<option value="${b.id}">${b.bookingId} - ${b.customerName}</option>`).join('');
+            select.innerHTML = '<option value="">Select Booking</option>' + options;
+        }
+
+        function recordPayment() {
+            const bookingId = document.getElementById('paymentBookingId').value;
+            const amount = parseFloat(document.getElementById('paymentAmount').value);
+            const date = document.getElementById('paymentDate').value;
+            const method = document.getElementById('paymentMethod').value;
+            const notes = document.getElementById('paymentNotes').value;
+
+            if (!bookingId || !amount || !date || !method) {
+                alert('Fill all required fields');
+                return;
+            }
+
+            db.payments.push({
+                id: Date.now().toString(),
+                bookingId,
+                amount,
+                date,
+                method,
+                notes
+            });
+
+            document.getElementById('paymentBookingId').value = '';
+            document.getElementById('paymentAmount').value = '';
+            document.getElementById('paymentDate').value = '';
+            document.getElementById('paymentMethod').value = '';
+            document.getElementById('paymentNotes').value = '';
+            togglePaymentForm();
+            renderPaymentSummary();
+            updateDashboard();
+            saveToLocalStorage();
+            alert('✓ Payment recorded successfully!');
+
+            // Auto-generate advance voucher if advance payment
+            const booking = db.bookings.find(b => b.id === bookingId);
+            if (booking && amount === (booking.advanceAmount || 0)) {
+                setTimeout(() => generateAdvanceVoucher(bookingId), 500);
+            }
+        }
+
+        function generateAdvanceVoucher(bookingId) {
+            const booking = db.bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+
+            const advance = booking.advanceAmount || 0;
+            const gst = advance * 0.05;
+            const totalWithGST = advance + gst;
+            const balance = booking.totalAmount - advance;
+
+            const voucherHTML = `
+                <div style="background: white; padding: 2rem; border-radius: 12px; max-width: 900px; margin: 2rem auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    <div style="text-align: center; margin-bottom: 2rem; border-bottom: 3px solid #2ecc71; padding-bottom: 1rem;">
+                        <h1 style="color: #2ecc71; margin: 0 0 0.5rem 0;">Nature's Nest</h1>
+                        <p style="color: #666; margin: 0; font-size: 1.1rem;">ADVANCE BOOKING VOUCHER</p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                        <div>
+                            <h4 style="color: #2ecc71; margin-bottom: 1rem;">📌 BOOKING DETAILS</h4>
+                            <p><strong>Booking ID:</strong> ${booking.bookingId}</p>
+                            <p><strong>Customer:</strong> ${booking.customerName}</p>
+                            <p><strong>Phone:</strong> ${booking.customerPhone}</p>
+                            <p><strong>Check-in:</strong> ${booking.checkInDate}</p>
+                            <p><strong>Check-out:</strong> ${booking.checkOutDate}</p>
+                            <p><strong>Persons:</strong> ${booking.numberOfGuests}</p>
+                        </div>
+                        <div style="background: #f0f9f8; padding: 1rem; border-radius: 8px; border-left: 4px solid #2ecc71;">
+                            <h4 style="color: #2ecc71; margin-bottom: 1rem;">💰 TOTAL STAY AMOUNT</h4>
+                            <p><strong style="font-size: 1.5rem; color: #2ecc71;">₹${booking.totalAmount.toFixed(2)}</strong></p>
+                            <p style="color: #666; margin-top: 1rem; font-size: 0.9rem;">Total cost for ${booking.numberOfGuests} guest(s) for ${booking.nights} night(s)</p>
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #d4edda 0%, #e8f5e9 100%); padding: 1.5rem; border-radius: 8px; border-left: 5px solid #27ae60; margin-bottom: 2rem;">
+                        <h3 style="color: #27ae60; margin: 0 0 1rem 0;">✅ ADVANCE PAYMENT RECEIVED</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 0.8rem 0;"><strong>Advance Amount Received:</strong></td>
+                                <td style="text-align: right; padding: 0.8rem 0;"><strong style="font-size: 1.1rem;">₹${advance.toFixed(2)}</strong></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem 0;">GST (5%):</td>
+                                <td style="text-align: right; padding: 0.8rem 0;">₹${gst.toFixed(2)}</td>
+                            </tr>
+                            <tr style="border-top: 2px solid #27ae60; border-bottom: 2px solid #27ae60;">
+                                <td style="padding: 1rem 0;"><strong>Total with GST:</strong></td>
+                                <td style="text-align: right; padding: 1rem 0;"><strong style="font-size: 1.3rem; color: #27ae60;">₹${totalWithGST.toFixed(2)}</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #fff3cd 0%, #fff8e7 100%); padding: 1.5rem; border-radius: 8px; border-left: 5px solid #f39c12; margin-bottom: 2rem;">
+                        <h3 style="color: #856404; margin: 0 0 1rem 0;">⏳ BALANCE DUE AT CHECK-OUT</h3>
+                        <p style="color: #856404; margin: 0; font-size: 1.1rem;"><strong>Remaining Balance: ₹${balance.toFixed(2)}</strong></p>
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 0.5rem;">Due on or before check-out on ${booking.checkOutDate}</p>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem;">
+                        <button class="btn btn-primary" onclick="window.print()" style="padding: 0.8rem 2rem; font-size: 1rem;">🖨️ Print Voucher</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('advanceVoucherPreview').classList.add('hidden')" style="padding: 0.8rem 2rem; font-size: 1rem;">✕ Close</button>
+                    </div>
+
+                    <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #eee; color: #999; font-size: 0.85rem;">
+                        <p style="margin: 0.5rem 0;">Computer-generated Advance Booking Voucher</p>
+                        <p style="margin: 0.5rem 0;">Issued on: ${new Date().toLocaleDateString('en-IN')}</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('advanceVoucherPreview').innerHTML = voucherHTML;
+            document.getElementById('advanceVoucherPreview').classList.remove('hidden');
+            document.getElementById('advanceVoucherPreview').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function getPaymentStatus(booking) {
+            const paymentsForBooking = db.payments.filter(p => p.bookingId === booking.id);
+            const totalCollected = paymentsForBooking.reduce((sum, p) => sum + p.amount, 0) + booking.advanceAmount;
+            const balanceDue = booking.totalAmount - totalCollected;
+
+            if (balanceDue <= 0) return { status: '✅ Paid', color: 'var(--success)', balance: 0 };
+            if (totalCollected > 0) return { status: '🟡 Partial', color: 'var(--warning)', balance: balanceDue };
+            return { status: '⏳ Pending', color: 'var(--danger)', balance: balanceDue };
+        }
+
+        function renderPaymentSummary() {
+            const totalCollected = db.payments.reduce((sum, p) => sum + p.amount, 0) +
+                                   db.bookings.reduce((sum, b) => sum + (b.advanceAmount || 0), 0);
+            const totalInvoiced = db.bookings.reduce((sum, b) => sum + (b.totalAmount || 0), 0);
+            const totalPending = totalInvoiced - totalCollected;
+
+            document.getElementById('totalPaymentsCollected').textContent = totalCollected.toFixed(2);
+            document.getElementById('totalPaymentsPending').textContent = totalPending.toFixed(2);
+
+            // Calculate by payment method
+            let cashTotal = 0, bankTotal = 0, otherTotal = 0;
+            let cashCount = 0, bankCount = 0, otherCount = 0;
+
+            db.payments.forEach(p => {
+                if (p.method === 'Cash') { cashTotal += p.amount; cashCount++; }
+                else if (p.method === 'Bank Transfer') { bankTotal += p.amount; bankCount++; }
+                else { otherTotal += p.amount; otherCount++; }
+            });
+
+            db.bookings.forEach(b => {
+                if (b.advancePaymentMethod === 'Cash' && b.advanceAmount) { cashTotal += b.advanceAmount; cashCount++; }
+                else if (b.advancePaymentMethod === 'Bank Transfer' && b.advanceAmount) { bankTotal += b.advanceAmount; bankCount++; }
+                else if (b.advanceAmount) { otherTotal += b.advanceAmount; otherCount++; }
+            });
+
+            // Update summary boxes
+            document.getElementById('totalCashCollected').textContent = cashTotal.toFixed(2);
+            document.getElementById('totalBankCollected').textContent = bankTotal.toFixed(2);
+            document.getElementById('totalOtherCollected').textContent = otherTotal.toFixed(2);
+            document.getElementById('totalAllCollected').textContent = totalCollected.toFixed(2);
+            document.getElementById('cashTransactionCount').textContent = cashCount + ' transactions';
+            document.getElementById('bankTransactionCount').textContent = bankCount + ' transactions';
+            document.getElementById('otherTransactionCount').textContent = otherCount + ' transactions';
+            document.getElementById('totalTransactionCount').textContent = (cashCount + bankCount + otherCount) + ' total transactions';
+
+            // Payment method breakdown table
+            const breakdownHtml = [
+                { method: 'Cash', amount: cashTotal, count: cashCount },
+                { method: 'Bank Transfer', amount: bankTotal, count: bankCount },
+                { method: 'Other Methods', amount: otherTotal, count: otherCount }
+            ].map(item => {
+                const percentage = totalCollected > 0 ? ((item.amount / totalCollected) * 100).toFixed(1) : 0;
+                return `<tr><td><strong>${item.method}</strong></td><td>₹${item.amount.toFixed(2)}</td><td>${item.count}</td><td>${percentage}%</td></tr>`;
+            }).join('');
+            document.getElementById('paymentMethodBreakdown').innerHTML = breakdownHtml;
+
+            const summaryHtml = db.bookings.map(b => {
+                const paymentsForBooking = db.payments.filter(p => p.bookingId === b.id);
+                const collected = paymentsForBooking.reduce((sum, p) => sum + p.amount, 0) + (b.advanceAmount || 0);
+                const status = getPaymentStatus(b);
+                const balanceDue = Math.max(0, b.totalAmount - collected);
+
+                return `
+                    <tr>
+                        <td><strong>${b.bookingId}</strong></td>
+                        <td>${b.customerName}</td>
+                        <td>₹${b.totalAmount.toFixed(2)}</td>
+                        <td>₹${(b.advanceAmount || 0).toFixed(2)}</td>
+                        <td>₹${collected.toFixed(2)}</td>
+                        <td>₹${balanceDue.toFixed(2)}</td>
+                        <td><span class="badge" style="background: rgba(${status.color === 'var(--success)' ? '39,174,96' : status.color === 'var(--warning)' ? '243,156,18' : '231,76,60'}, 0.15); color: ${status.color};">${status.status}</span></td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('paymentSummaryTable').innerHTML = summaryHtml || '<tr><td colspan="7" style="text-align: center; padding: 2rem;">No bookings</td></tr>';
+
+            const historyHtml = db.payments.map(p => {
+                const booking = db.bookings.find(b => b.id === p.bookingId);
+                return `
+                    <tr>
+                        <td>${p.date}</td>
+                        <td><strong>${booking?.bookingId || 'Unknown'}</strong></td>
+                        <td>${booking?.customerName || '-'}</td>
+                        <td>₹${p.amount.toFixed(2)}</td>
+                        <td>${p.method}</td>
+                        <td>${p.notes || '-'}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('paymentHistoryTable').innerHTML = historyHtml || '<tr><td colspan="6" style="text-align: center; padding: 2rem;">No payments recorded</td></tr>';
         }
 
         // DASHBOARD
@@ -1679,7 +2300,6 @@
             const checkOut = new Date(checkOutDate);
             const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
 
-            // Calculate food cost based on first selected property's food cost percentage
             let foodCost = 0;
             if (db.selectedProperties && db.selectedProperties.length > 0 && foodRevenue > 0) {
                 const firstProperty = db.properties.find(p => p.id === db.selectedProperties[0].propertyId);
@@ -1713,7 +2333,6 @@
 
             db.bookings.push(booking);
 
-            // Auto-add food cost as an expense if food revenue was provided
             if (foodCost > 0 && db.selectedProperties.length > 0) {
                 db.expenses.push({
                     id: Date.now().toString(),
@@ -1758,36 +2377,561 @@
             }
         }
 
+        // CSV IMPORT - Bookings
+        function downloadBookingCSVTemplate() {
+            const csv = `Customer Name,Phone,Email,GST Number,Check-in Date,Check-in Time,Check-out Date,Check-out Time,Guests,Rate Per Person,Food Revenue,Property Names
+Raj Patel,9876543210,raj@email.com,GST123,2026-12-20,12:00 PM,2026-12-22,11:00 AM,2,1000,0,Ambhai Farmhouse
+Priya Singh,9865432109,priya@email.com,GST456,2026-12-21,2:00 PM,2026-12-23,10:00 AM,3,1200,5000,Ivy Farms
+Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 AM,4,1500,8000,Forestvilla`;
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'booking_template.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        function importBookingsFromCSV(file) {
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const csv = e.target.result;
+                    const lines = csv.split('\n');
+
+                    if (lines.length < 2) {
+                        alert('❌ CSV file is empty or invalid');
+                        return;
+                    }
+
+                    const headers = lines[0].split(',').map(h => h.trim());
+                    let importedCount = 0;
+                    let errors = [];
+
+                    for (let i = 1; i < lines.length; i++) {
+                        if (!lines[i].trim()) continue;
+
+                        try {
+                            const values = lines[i].split(',').map(v => v.trim());
+
+                            const data = {};
+                            headers.forEach((header, idx) => {
+                                data[header] = values[idx] || '';
+                            });
+
+                            const checkInDate = new Date(data['Check-in Date']);
+                            const checkOutDate = new Date(data['Check-out Date']);
+
+                            if (isNaN(checkInDate) || isNaN(checkOutDate)) {
+                                errors.push(`Row ${i + 1}: Invalid date format`);
+                                continue;
+                            }
+
+                            const nights = Math.ceil((checkOutDate - checkInDate) / (1000 * 60 * 60 * 24));
+                            const ratePerPerson = parseFloat(data['Rate Per Person']) || 0;
+                            const guests = parseInt(data['Guests']) || 0;
+                            const totalAmount = guests * ratePerPerson * nights;
+
+                            const propertyNames = data['Property Names'] ? data['Property Names'].split(';').map(p => p.trim()) : [];
+                            const selectedProperties = db.properties.filter(prop =>
+                                propertyNames.some(pname => prop.name.toLowerCase().includes(pname.toLowerCase()))
+                            ).map(prop => ({ propertyId: prop.id, propertyName: prop.name }));
+
+                            const booking = {
+                                id: Date.now().toString() + Math.random(),
+                                bookingId: 'BK-' + (db.nextBookingNum++),
+                                customerName: data['Customer Name'] || 'Unknown',
+                                customerPhone: data['Phone'] || '',
+                                customerEmail: data['Email'] || '',
+                                customerGST: data['GST Number'] || '',
+                                checkInDate: data['Check-in Date'],
+                                checkInTime: data['Check-in Time'] || '',
+                                checkOutDate: data['Check-out Date'],
+                                checkOutTime: data['Check-out Time'] || '',
+                                numberOfGuests: guests,
+                                ratePerPerson: ratePerPerson,
+                                nights: nights,
+                                selectedProperties: selectedProperties,
+                                foodRevenue: parseFloat(data['Food Revenue']) || 0,
+                                foodCost: 0,
+                                extraServices: [],
+                                totalAmount: totalAmount,
+                                advanceAmount: 0,
+                                balanceAmount: totalAmount,
+                                status: 'confirmed'
+                            };
+
+                            db.bookings.push(booking);
+                            importedCount++;
+                        } catch (err) {
+                            errors.push(`Row ${i + 1}: ${err.message}`);
+                        }
+                    }
+
+                    renderBookings();
+                    updateDashboard();
+                    saveToLocalStorage();
+
+                    let message = `✅ Successfully imported ${importedCount} bookings!`;
+                    if (errors.length > 0) {
+                        message += `\n\n⚠️ ${errors.length} rows had errors:\n${errors.slice(0, 5).join('\n')}`;
+                        if (errors.length > 5) message += `\n... and ${errors.length - 5} more`;
+                    }
+                    alert(message);
+
+                    document.getElementById('csvImportFile').value = '';
+                } catch (err) {
+                    alert('❌ Error importing CSV:\n' + err.message);
+                    document.getElementById('csvImportFile').value = '';
+                }
+            };
+
+            reader.readAsText(file);
+        }
+
         function renderBookings() {
-            const html = db.bookings.map(b => `
-                <div style="background: linear-gradient(135deg, rgba(46, 204, 113, 0.03) 0%, rgba(46, 204, 113, 0.05) 100%); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; border-left: 5px solid var(--primary); box-shadow: var(--shadow-sm);">
-                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
-                        <div>
-                            <h3 style="color: var(--primary-dark); margin-bottom: 0.3rem;">${b.bookingId}</h3>
-                            <p style="color: var(--text-light); margin: 0;"><strong>${b.customerName}</strong> • ${b.customerPhone}</p>
+            const html = db.bookings.map(b => {
+                const paymentStatus = getPaymentStatus(b);
+                const paymentsForBooking = db.payments.filter(p => p.bookingId === b.id);
+                const totalCollected = paymentsForBooking.reduce((sum, p) => sum + p.amount, 0) + (b.advanceAmount || 0);
+                return `
+                    <div style="background: linear-gradient(135deg, rgba(46, 204, 113, 0.03) 0%, rgba(46, 204, 113, 0.05) 100%); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; border-left: 5px solid var(--primary); box-shadow: var(--shadow-sm);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                            <div>
+                                <h3 style="color: var(--primary-dark); margin-bottom: 0.3rem;">${b.bookingId}</h3>
+                                <p style="color: var(--text-light); margin: 0;"><strong>${b.customerName}</strong> • ${b.customerPhone}</p>
+                            </div>
+                            <div style="display: flex; gap: 0.8rem; align-items: center;">
+                                <span class="badge badge-info">${b.status}</span>
+                                <span class="badge" style="background: rgba(${paymentStatus.color === 'var(--success)' ? '39,174,96' : paymentStatus.color === 'var(--warning)' ? '243,156,18' : '231,76,60'}, 0.15); color: ${paymentStatus.color};">${paymentStatus.status}</span>
+                                <button class="btn btn-secondary btn-small" onclick="generateInvoice('${b.id}')">Invoice</button>
+                                <button class="btn btn-danger btn-small" onclick="deleteBooking('${b.id}')">Delete</button>
+                            </div>
                         </div>
-                        <div style="display: flex; gap: 0.8rem; align-items: center;">
-                            <span class="badge badge-info">${b.status}</span>
-                            <button class="btn btn-secondary btn-small" onclick="generateInvoice('${b.id}')">Invoice</button>
-                            <button class="btn btn-danger btn-small" onclick="deleteBooking('${b.id}')">Delete</button>
+                        <div style="color: var(--text); font-size: 0.95rem;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                <div>📅 Check-in: ${b.checkInDate} ${b.checkInTime}</div>
+                                <div>📅 Check-out: ${b.checkOutDate} ${b.checkOutTime}</div>
+                            </div>
+                            <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 1rem; margin-top: 1rem;">
+                                <strong style="color: var(--primary);">Total: ₹${b.totalAmount?.toFixed(2)}</strong>
+                                <div style="margin-top: 0.5rem; color: var(--text-light); font-size: 0.9rem;">
+                                    Advance: ₹${(b.advanceAmount || 0).toFixed(2)} | Collected: ₹${totalCollected.toFixed(2)} | Balance: ₹${Math.max(0, b.totalAmount - totalCollected).toFixed(2)}
+                                    <button class="btn btn-primary btn-small" style="margin-left: 1rem;" onclick="switchTab('payments')">💳 Add Payment</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div style="color: var(--text); font-size: 0.95rem;">
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
-                            <div>📅 Check-in: ${b.checkInDate} ${b.checkInTime}</div>
-                            <div>📅 Check-out: ${b.checkOutDate} ${b.checkOutTime}</div>
-                        </div>
-                        <div style="border-top: 1px solid rgba(0,0,0,0.1); padding-top: 1rem; margin-top: 1rem;">
-                            <strong style="color: var(--primary);">Total: ₹${b.totalAmount?.toFixed(2)}</strong>
-                            <div style="margin-top: 0.5rem; color: var(--text-light); font-size: 0.9rem;">Advance: ₹${b.advanceAmount?.toFixed(2)} | Balance: ₹${b.balanceAmount?.toFixed(2)}</div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
             document.getElementById('bookingsList').innerHTML = html || '<div class="empty-state"><div class="empty-state-icon">📅</div><p>No bookings yet. Create one to get started!</p></div>';
         }
 
-        // INVOICES
+        // INVOICES - STEP 1: Invoice Editor
+        function toggleInvoiceEditor() {
+            document.getElementById('invoiceEditor').classList.toggle('hidden');
+            updateInvoiceBookingDropdown();
+            document.getElementById('invoiceFormContent').style.display = 'none';
+        }
+
+        function updateInvoiceBookingDropdown() {
+            const select = document.getElementById('invoiceBookingSelect');
+            const options = db.bookings.map(b => `<option value="${b.id}">${b.bookingId} - ${b.customerName}</option>`).join('');
+            select.innerHTML = '<option value="">Choose a booking...</option>' + options;
+        }
+
+        function loadBookingForInvoice(bookingId) {
+            if (!bookingId) {
+                document.getElementById('invoiceFormContent').style.display = 'none';
+                return;
+            }
+
+            const booking = db.bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+
+            // Auto-populate form with booking data
+            document.getElementById('invoiceNumber').value = booking.bookingId;
+            document.getElementById('invoiceDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('invoiceGuestName').value = booking.customerName;
+            document.getElementById('invoiceGuestPhone').value = booking.customerPhone;
+            document.getElementById('invoiceGuestEmail').value = booking.customerEmail || '';
+            document.getElementById('invoiceGuestGST').value = booking.customerGST || '';
+            document.getElementById('invoiceCheckInDate').value = booking.checkInDate;
+            document.getElementById('invoiceCheckInTime').value = booking.checkInTime || '';
+            document.getElementById('invoiceCheckOutDate').value = booking.checkOutDate;
+            document.getElementById('invoiceCheckOutTime').value = booking.checkOutTime || '';
+            document.getElementById('invoicePersons').value = booking.numberOfGuests;
+            document.getElementById('invoiceVilla').value = booking.selectedProperties?.[0]?.propertyName || '';
+
+            // Show form content
+            document.getElementById('invoiceFormContent').style.display = 'block';
+        }
+
+        // INVOICE - Charges Management
+        let invoiceCharges = [];
+
+        function addInvoiceCharge() {
+            const id = 'charge-' + Date.now();
+            invoiceCharges.push({ id, name: '', quantity: 1, rate: 0, amount: 0 });
+            renderInvoiceCharges();
+        }
+
+        function renderInvoiceCharges() {
+            const html = invoiceCharges.map((charge, idx) => `
+                <div style="background: rgba(52, 152, 219, 0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid var(--secondary);">
+                    <div class="form-row three">
+                        <div class="form-group">
+                            <label>Charge Name</label>
+                            <input type="text" value="${charge.name}" onchange="updateCharge(${idx}, 'name', this.value)" placeholder="e.g., Room, Food, Other">
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity</label>
+                            <input type="number" value="${charge.quantity}" onchange="updateCharge(${idx}, 'quantity', this.value)" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Rate (₹)</label>
+                            <input type="number" value="${charge.rate}" onchange="updateCharge(${idx}, 'rate', this.value)" step="0.01">
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+                        <span style="font-weight: 600; color: var(--primary);">Amount: ₹${charge.amount.toFixed(2)}</span>
+                        <button type="button" class="btn btn-danger btn-small" onclick="removeCharge(${idx})">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('invoiceChargesContainer').innerHTML = html || '<p style="color: #999; padding: 1rem;">No charges added. Click "Add Charge" to begin.</p>';
+        }
+
+        function updateCharge(idx, field, value) {
+            if (field === 'quantity') invoiceCharges[idx].quantity = parseFloat(value) || 0;
+            if (field === 'rate') invoiceCharges[idx].rate = parseFloat(value) || 0;
+            if (field === 'name') invoiceCharges[idx].name = value;
+            invoiceCharges[idx].amount = invoiceCharges[idx].quantity * invoiceCharges[idx].rate;
+            renderInvoiceCharges();
+            calculateInvoiceTotal();
+        }
+
+        function removeCharge(idx) {
+            invoiceCharges.splice(idx, 1);
+            renderInvoiceCharges();
+            calculateInvoiceTotal();
+        }
+
+        // INVOICE - Calculate totals
+        function calculateInvoiceTotal() {
+            const subtotal = invoiceCharges.reduce((sum, c) => sum + (c.amount || 0), 0);
+            const discount = parseFloat(document.getElementById('invoiceDiscount').value) || 0;
+            const taxableAmount = subtotal - discount;
+            const gstRate = parseFloat(document.getElementById('invoiceGSTRate').value) || 5;
+            const gstAmount = (taxableAmount * gstRate) / 100;
+            const grandTotal = taxableAmount + gstAmount;
+
+            document.getElementById('invoiceSubtotal').textContent = subtotal.toFixed(2);
+            document.getElementById('invoiceGSTAmount').textContent = gstAmount.toFixed(2);
+            document.getElementById('invoiceGrandTotal').textContent = grandTotal.toFixed(2);
+        }
+
+        // INVOICE - Save/Preview
+        function saveInvoice() {
+            const bookingId = document.getElementById('invoiceBookingSelect').value;
+            const invoiceNumber = document.getElementById('invoiceNumber').value;
+            const invoiceDate = document.getElementById('invoiceDate').value;
+
+            if (!bookingId || !invoiceNumber || invoiceCharges.length === 0) {
+                alert('Please complete invoice details and add charges');
+                return;
+            }
+
+            const subtotal = invoiceCharges.reduce((sum, c) => sum + (c.amount || 0), 0);
+            const discount = parseFloat(document.getElementById('invoiceDiscount').value) || 0;
+            const taxableAmount = subtotal - discount;
+            const gstRate = parseFloat(document.getElementById('invoiceGSTRate').value) || 5;
+            const gstAmount = (taxableAmount * gstRate) / 100;
+            const grandTotal = taxableAmount + gstAmount;
+
+            const invoice = {
+                id: Date.now().toString(),
+                invoiceNumber,
+                invoiceDate,
+                bookingId,
+                guestName: document.getElementById('invoiceGuestName').value,
+                guestPhone: document.getElementById('invoiceGuestPhone').value,
+                guestEmail: document.getElementById('invoiceGuestEmail').value,
+                guestGST: document.getElementById('invoiceGuestGST').value,
+                checkInDate: document.getElementById('invoiceCheckInDate').value,
+                checkInTime: document.getElementById('invoiceCheckInTime').value,
+                checkOutDate: document.getElementById('invoiceCheckOutDate').value,
+                checkOutTime: document.getElementById('invoiceCheckOutTime').value,
+                persons: document.getElementById('invoicePersons').value,
+                villa: document.getElementById('invoiceVilla').value,
+                charges: JSON.parse(JSON.stringify(invoiceCharges)),
+                subtotal,
+                discount,
+                taxableAmount,
+                gstRate,
+                gstAmount,
+                grandTotal,
+                advance: parseFloat(document.getElementById('invoiceAdvance').value) || 0,
+                paidBank: parseFloat(document.getElementById('invoicePaidBank').value) || 0,
+                balance: grandTotal - (parseFloat(document.getElementById('invoiceAdvance').value) || 0),
+                status: 'finalized',
+                createdDate: new Date().toISOString(),
+                editHistory: [{ date: new Date().toLocaleString(), action: 'Created' }]
+            };
+
+            db.invoices.push(invoice);
+            invoiceCharges = [];
+            document.getElementById('invoiceEditor').classList.add('hidden');
+            document.getElementById('invoiceFormContent').style.display = 'none';
+            renderInvoiceRegister();
+            updateDashboard();
+            saveToLocalStorage();
+            alert('✓ Invoice saved to register!');
+        }
+
+        function previewInvoice() {
+            if (invoiceCharges.length === 0) {
+                alert('Please add charges first');
+                return;
+            }
+            const subtotal = invoiceCharges.reduce((sum, c) => sum + (c.amount || 0), 0);
+            const discount = parseFloat(document.getElementById('invoiceDiscount').value) || 0;
+            const taxableAmount = subtotal - discount;
+            const gstRate = parseFloat(document.getElementById('invoiceGSTRate').value) || 5;
+            const gstAmount = (taxableAmount * gstRate) / 100;
+            const grandTotal = taxableAmount + gstAmount;
+
+            const preview = `
+                <div style="background: white; padding: 2rem; border-radius: 12px; max-width: 900px; margin: 2rem auto;">
+                    <div style="text-align: center; margin-bottom: 2rem; border-bottom: 3px solid var(--primary); padding-bottom: 1rem;">
+                        <h1 style="color: var(--primary); margin-bottom: 0.5rem;">Nature's Nest Wada</h1>
+                        <p>${db.settings.address}</p>
+                        <p>GST NO: ${db.settings.gstNumber}</p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                        <div>
+                            <h4>BILL TO</h4>
+                            <p><strong>${document.getElementById('invoiceGuestName').value}</strong></p>
+                            <p>Phone: ${document.getElementById('invoiceGuestPhone').value}</p>
+                            <p>Check-in: ${document.getElementById('invoiceCheckInDate').value}</p>
+                            <p>Check-out: ${document.getElementById('invoiceCheckOutDate').value}</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <p><strong>Invoice #:</strong> ${document.getElementById('invoiceNumber').value}</p>
+                            <p><strong>Date:</strong> ${document.getElementById('invoiceDate').value}</p>
+                            <p><strong>Persons:</strong> ${document.getElementById('invoicePersons').value}</p>
+                            <p><strong>Villa:</strong> ${document.getElementById('invoiceVilla').value}</p>
+                        </div>
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+                        <thead style="background: var(--light-gray);">
+                            <tr>
+                                <th style="padding: 0.8rem; text-align: left; border-bottom: 2px solid var(--primary);">Charge Name</th>
+                                <th style="padding: 0.8rem; text-align: center; border-bottom: 2px solid var(--primary);">Qty</th>
+                                <th style="padding: 0.8rem; text-align: right; border-bottom: 2px solid var(--primary);">Rate (₹)</th>
+                                <th style="padding: 0.8rem; text-align: right; border-bottom: 2px solid var(--primary);">Amount (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${invoiceCharges.map(c => `
+                                <tr>
+                                    <td style="padding: 0.8rem; border-bottom: 1px solid #eee;">${c.name}</td>
+                                    <td style="padding: 0.8rem; text-align: center; border-bottom: 1px solid #eee;">${c.quantity}</td>
+                                    <td style="padding: 0.8rem; text-align: right; border-bottom: 1px solid #eee;">₹${c.rate.toFixed(2)}</td>
+                                    <td style="padding: 0.8rem; text-align: right; border-bottom: 1px solid #eee;">₹${c.amount.toFixed(2)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                        <div></div>
+                        <div style="border: 1px solid var(--light-gray); padding: 1rem; border-radius: 8px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Subtotal:</span>
+                                <strong>₹${subtotal.toFixed(2)}</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Discount:</span>
+                                <strong>-₹${discount.toFixed(2)}</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Taxable Amount:</span>
+                                <strong>₹${taxableAmount.toFixed(2)}</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary);">
+                                <span>GST (${gstRate}%):</span>
+                                <strong>₹${gstAmount.toFixed(2)}</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; color: var(--primary);">
+                                <span>GRAND TOTAL:</span>
+                                <strong>₹${grandTotal.toFixed(2)}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f9f9f9; padding: 1rem; border-radius: 8px; margin-bottom: 2rem;">
+                        <p><strong>Advance Received:</strong> ₹${(document.getElementById('invoiceAdvance').value || 0)}</p>
+                        <p><strong>Balance Due:</strong> ₹${(grandTotal - (parseFloat(document.getElementById('invoiceAdvance').value) || 0)).toFixed(2)}</p>
+                    </div>
+
+                    <div style="text-align: center; gap: 1rem; display: flex; justify-content: center;">
+                        <button class="btn btn-primary" onclick="downloadInvoicePDF(this)">📥 Download PDF</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('invoicePreviewContainer').classList.add('hidden')">Close</button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('invoicePreviewContainer').innerHTML = preview;
+            document.getElementById('invoicePreviewContainer').classList.remove('hidden');
+            document.getElementById('invoicePreviewContainer').scrollIntoView();
+        }
+
+        function downloadInvoicePDF(button) {
+            alert('📥 PDF Download Ready!\n\nNote: Use browser Print > Save as PDF\n\n1. Click Download PDF\n2. Browser will open Print dialog\n3. Select "Save as PDF"\n4. Choose location and save');
+            window.print();
+        }
+
+        function renderInvoiceRegister() {
+            const totalAmount = db.invoices.reduce((sum, inv) => sum + inv.grandTotal, 0);
+            document.getElementById('totalInvoicesCount').textContent = db.invoices.length;
+            document.getElementById('totalInvoicesAmount').textContent = totalAmount.toFixed(2);
+
+            const html = db.invoices.map(inv => `
+                <tr>
+                    <td><strong>${inv.invoiceNumber}</strong></td>
+                    <td>${inv.bookingId}</td>
+                    <td>${inv.guestName}</td>
+                    <td>${inv.invoiceDate}</td>
+                    <td>₹${inv.subtotal.toFixed(2)}</td>
+                    <td>₹${inv.gstAmount.toFixed(2)}</td>
+                    <td><strong>₹${inv.grandTotal.toFixed(2)}</strong></td>
+                    <td><span class="badge badge-success">${inv.status}</span></td>
+                    <td>
+                        <button class="btn btn-primary btn-small" onclick="displayInvoice('${inv.id}')">View</button>
+                        <button class="btn btn-secondary btn-small" onclick="editInvoiceData('${inv.id}')">Edit</button>
+                        <button class="btn btn-secondary btn-small" onclick="downloadInvoicePDF()">PDF</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            document.getElementById('invoiceRegisterTable').innerHTML = html || '<tr><td colspan="9" style="text-align: center; padding: 2rem;">No invoices in register</td></tr>';
+        }
+
+        function displayInvoice(invoiceId) {
+            const invoice = db.invoices.find(i => i.id === invoiceId);
+            if (!invoice) return;
+
+            const html = `
+                <div style="background: white; padding: 2rem; border-radius: 12px; max-width: 900px; margin: 2rem auto;">
+                    <div style="text-align: right; margin-bottom: 1rem;">
+                        <button class="btn btn-secondary btn-small" onclick="document.getElementById('invoicePreviewContainer').classList.add('hidden')">Close</button>
+                    </div>
+                    <div style="text-align: center; margin-bottom: 2rem; border-bottom: 3px solid var(--primary); padding-bottom: 1rem;">
+                        <h1 style="color: var(--primary);">Nature's Nest Wada</h1>
+                        <p>${db.settings.address}</p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                        <div>
+                            <h4>BILL TO</h4>
+                            <p><strong>${invoice.guestName}</strong></p>
+                            <p>${invoice.guestPhone}</p>
+                            <p>Check-in: ${invoice.checkInDate}</p>
+                            <p>Check-out: ${invoice.checkOutDate}</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <p><strong>Invoice #:</strong> ${invoice.invoiceNumber}</p>
+                            <p><strong>Date:</strong> ${invoice.invoiceDate}</p>
+                            <p><strong>Persons:</strong> ${invoice.persons}</p>
+                            <p><strong>Villa:</strong> ${invoice.villa}</p>
+                        </div>
+                    </div>
+
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+                        <thead style="background: var(--light-gray);">
+                            <tr>
+                                <th style="padding: 0.8rem; text-align: left; border-bottom: 2px solid var(--primary);">Charge</th>
+                                <th style="padding: 0.8rem; text-align: center; border-bottom: 2px solid var(--primary);">Qty</th>
+                                <th style="padding: 0.8rem; text-align: right; border-bottom: 2px solid var(--primary);">Rate</th>
+                                <th style="padding: 0.8rem; text-align: right; border-bottom: 2px solid var(--primary);">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${invoice.charges.map(c => `
+                                <tr>
+                                    <td style="padding: 0.8rem; border-bottom: 1px solid #eee;">${c.name}</td>
+                                    <td style="padding: 0.8rem; text-align: center; border-bottom: 1px solid #eee;">${c.quantity}</td>
+                                    <td style="padding: 0.8rem; text-align: right; border-bottom: 1px solid #eee;">₹${c.rate.toFixed(2)}</td>
+                                    <td style="padding: 0.8rem; text-align: right; border-bottom: 1px solid #eee;">₹${c.amount.toFixed(2)}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr;">
+                        <div></div>
+                        <div style="border: 1px solid var(--light-gray); padding: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Subtotal:</span> <strong>₹${invoice.subtotal.toFixed(2)}</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Discount:</span> <strong>-₹${invoice.discount.toFixed(2)}</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary);">
+                                <span>GST (${invoice.gstRate}%):</span> <strong>₹${invoice.gstAmount.toFixed(2)}</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; color: var(--primary);">
+                                <span>TOTAL:</span> <strong>₹${invoice.grandTotal.toFixed(2)}</strong>
+                            </div>
+                            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #eee;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Advance:</span> <strong>₹${invoice.advance.toFixed(2)}</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; color: var(--danger); font-weight: 700;">
+                                    <span>Balance Due:</span> <strong>₹${invoice.balance.toFixed(2)}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem; gap: 1rem; display: flex; justify-content: center;">
+                        <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+                        <button class="btn btn-secondary" onclick="editInvoiceData('${invoice.id}')">✏️ Edit</button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('invoicePreviewContainer').innerHTML = html;
+            document.getElementById('invoicePreviewContainer').classList.remove('hidden');
+        }
+
+        function editInvoiceData(invoiceId) {
+            alert('✏️ Edit feature coming in next update!\n\nYou can:\n- View invoice\n- Delete & recreate\n- Or keep it as finalized');
+        }
+
+        function saveInvoiceSettings() {
+            db.settings = {
+                companyName: document.getElementById('settingsCompanyName').value,
+                gstNumber: document.getElementById('settingsGSTNumber').value,
+                address: document.getElementById('settingsAddress').value,
+                accountName: document.getElementById('settingsAccountName').value,
+                accountNo: document.getElementById('settingsAccountNo').value,
+                ifscCode: document.getElementById('settingsIFSC').value,
+                bankName: document.getElementById('settingsBankName').value,
+                branch: document.getElementById('settingsBranch').value,
+                defaultGST: parseFloat(document.getElementById('settingsDefaultGST').value)
+            };
+            saveToLocalStorage();
+            alert('✓ Settings saved!');
+        }
+
+        // INVOICES - Original functions
         function generateInvoice(bookingId) {
             const booking = db.bookings.find(b => b.id === bookingId);
             if (!booking) return;
@@ -2020,6 +3164,9 @@
         }
 
         function renderInvoices() {
+            // Update booking dropdown
+            updateInvoiceBookingDropdown();
+
             const html = db.bookings.map(b => {
                 const gst = b.totalAmount * 0.05;
                 const finalAmount = b.totalAmount + gst;
@@ -2044,7 +3191,6 @@
 
         function updateWageFields() {
             const wageType = document.getElementById('staffWageType').value;
-            // Can add more logic here if needed
         }
 
         function createStaff() {
@@ -2070,6 +3216,7 @@
             document.getElementById('staffHireDate').value = '';
             toggleStaffForm();
             renderStaff();
+            saveToLocalStorage();
         }
 
         function calculateMonthlySalaries() {
@@ -2105,17 +3252,95 @@
         }
 
         function renderStaff() {
-            const html = db.staff.map(s => `
-                <tr>
-                    <td><strong>${s.name}</strong></td>
-                    <td>${s.role}</td>
-                    <td>${s.wageType === 'daily' ? 'Daily' : 'Monthly'}</td>
-                    <td>₹${s.baseSalary?.toFixed(2)}</td>
-                    <td><span class="badge badge-success">${s.status}</span></td>
-                </tr>
-            `).join('');
+            const html = db.staff.map(s => {
+                const attendance = db.attendance.filter(a => a.staffId === s.id);
+                const presentDays = attendance.filter(a => a.status === 'Present').length;
+                return `
+                    <tr>
+                        <td><strong>${s.name}</strong></td>
+                        <td>${s.role}</td>
+                        <td>${s.wageType === 'daily' ? 'Daily' : 'Monthly'}</td>
+                        <td>₹${s.baseSalary?.toFixed(2)}</td>
+                        <td>${presentDays} days present</td>
+                        <td><button class="btn btn-danger btn-small" onclick="deleteStaff('${s.id}')">Delete</button></td>
+                    </tr>
+                `;
+            }).join('');
             document.getElementById('staffList').innerHTML = html;
+            updateAttendanceDropdown();
+            renderAttendance();
             calculateMonthlySalaries();
+        }
+
+        function deleteStaff(id) {
+            if (confirm('Delete this staff member?')) {
+                db.staff = db.staff.filter(s => s.id !== id);
+                db.attendance = db.attendance.filter(a => a.staffId !== id);
+                renderStaff();
+                saveToLocalStorage();
+            }
+        }
+
+        // ATTENDANCE
+        function toggleAttendanceForm() {
+            document.getElementById('attendanceForm').classList.toggle('hidden');
+        }
+
+        function updateAttendanceDropdown() {
+            const select = document.getElementById('attendanceStaff');
+            select.innerHTML = '<option value="">Choose Staff</option>' + db.staff.map(s =>
+                `<option value="${s.id}">${s.name} (${s.role})</option>`
+            ).join('');
+        }
+
+        function createAttendance() {
+            const staffId = document.getElementById('attendanceStaff').value;
+            const date = document.getElementById('attendanceDate').value;
+            const status = document.getElementById('attendanceStatus').value;
+            const notes = document.getElementById('attendanceNotes').value;
+
+            if (!staffId || !date || !status) {
+                alert('Fill all required fields');
+                return;
+            }
+
+            db.attendance.push({
+                id: Date.now().toString(),
+                staffId,
+                date,
+                status,
+                notes
+            });
+
+            document.getElementById('attendanceStaff').value = '';
+            document.getElementById('attendanceDate').value = '';
+            document.getElementById('attendanceStatus').value = '';
+            document.getElementById('attendanceNotes').value = '';
+            toggleAttendanceForm();
+            renderStaff();
+            saveToLocalStorage();
+        }
+
+        function renderAttendance() {
+            const html = db.attendance.map(a => {
+                const staff = db.staff.find(s => s.id === a.staffId);
+                return `
+                    <tr>
+                        <td>${staff?.name || 'Unknown'}</td>
+                        <td>${new Date(a.date).toLocaleDateString()}</td>
+                        <td><span class="badge ${a.status === 'Present' ? 'badge-success' : 'badge-warning'}">${a.status}</span></td>
+                        <td>${a.notes || '-'}</td>
+                        <td><button class="btn btn-danger btn-small" onclick="deleteAttendance('${a.id}')">Remove</button></td>
+                    </tr>
+                `;
+            }).sort((a, b) => new Date(b.date) - new Date(a.date)).join('');
+            document.getElementById('attendanceList').innerHTML = html || '<tr><td colspan="5" style="text-align: center; padding: 1rem;">No attendance records</td></tr>';
+        }
+
+        function deleteAttendance(id) {
+            db.attendance = db.attendance.filter(a => a.id !== id);
+            renderStaff();
+            saveToLocalStorage();
         }
 
         // EXPENSES
@@ -2127,20 +3352,27 @@
             const category = document.getElementById('expenseCategory').value;
             const amount = parseFloat(document.getElementById('expenseAmount').value);
             const date = document.getElementById('expenseDate').value;
+            const paymentMethod = document.getElementById('expensePaymentMethod').value;
+            const status = document.getElementById('expenseStatus').value;
 
-            if (!category || !amount || !date) { alert('Fill required fields'); return; }
+            if (!category || !amount || !date || !paymentMethod) {
+                alert('Fill all required fields');
+                return;
+            }
 
             db.expenses.push({
                 id: Date.now().toString(),
-                category, amount, date,
-                status: document.getElementById('expenseStatus').value
+                category, amount, date, paymentMethod, status
             });
 
             document.getElementById('expenseCategory').value = '';
             document.getElementById('expenseAmount').value = '';
             document.getElementById('expenseDate').value = '';
+            document.getElementById('expensePaymentMethod').value = '';
+            document.getElementById('expenseStatus').value = 'Paid';
             toggleExpenseForm();
             renderExpenses();
+            renderMonthlySummary();
             updateDashboard();
             saveToLocalStorage();
         }
@@ -2157,10 +3389,11 @@
                     <td>${e.date}</td>
                     <td><strong>${e.category}</strong></td>
                     <td>₹${e.amount?.toFixed(2)}</td>
+                    <td>${e.paymentMethod || 'N/A'}</td>
                     <td><span class="badge ${e.status === 'Paid' ? 'badge-success' : 'badge-warning'}">${e.status}</span></td>
                 </tr>
             `).join('');
-            document.getElementById('expensesList').innerHTML = html || '<tr><td colspan="4" style="text-align: center; padding: 2rem;">No expenses</td></tr>';
+            document.getElementById('expensesList').innerHTML = html || '<tr><td colspan="5" style="text-align: center; padding: 2rem;">No expenses</td></tr>';
         }
 
         // PETTY CASH
@@ -2186,6 +3419,8 @@
             document.getElementById('pcCategory').value = '';
             togglePettyCashForm();
             renderPettyCash();
+            updateDashboard();
+            saveToLocalStorage();
         }
 
         function renderPettyCash() {
@@ -2217,6 +3452,8 @@
         renderProperties();
         renderBookings();
         renderInvoices();
+        renderInvoiceRegister();
+        renderPaymentSummary();
         renderStaff();
         renderExpenses();
         renderPettyCash();
