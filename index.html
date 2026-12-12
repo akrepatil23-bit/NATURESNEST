@@ -4351,7 +4351,32 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                     .footer-box h5 { font-size: 0.85rem; color: var(--text-light); text-transform: uppercase; margin-bottom: 2rem; }
                     .signature-line { border-top: 1px solid #333; margin-top: 1.5rem; padding-top: 0.5rem; }
                     .amount-words { background: linear-gradient(135deg, #d1ecf1 0%, #e1f5fe 100%); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--secondary); color: #0c5460; margin: 1rem 0; font-weight: 600; }
-                    @media print { body { margin: 0; padding: 0; } .invoice-preview { box-shadow: none; } button { display: none; } }
+                    @media print {
+                        body { margin: 0 !important; padding: 0 !important; }
+                        .invoice-preview { box-shadow: none; }
+                        button { display: none; }
+
+                        /* REMOVE ALL GAPS IN PRINT */
+                        .invoice-container { margin: 0 !important; padding: 2mm !important; }
+                        .invoice-top-border { margin: 0 !important; }
+                        .invoice-company-header { gap: 0 !important; margin: 0 0 2mm 0 !important; }
+                        .bill-ship-container { gap: 0 !important; margin: 0 0 2mm 0 !important; }
+                        .bill-ship-box { padding: 2mm !important; margin: 0 2mm 0 0 !important; }
+                        .items-table { margin: 2mm 0 !important; }
+                        .items-table th { padding: 1mm !important; }
+                        .items-table td { padding: 1mm !important; }
+                        .summary-section { gap: 0 !important; margin: 2mm 0 !important; }
+                        .summary-row { padding: 0.5mm 0 !important; }
+                        .summary-row.total { padding: 1mm 0 !important; }
+                        .notes-section { margin: 2mm 0 !important; padding: 2mm !important; }
+                        .footer-section { gap: 0 !important; margin: 2mm 0 !important; padding: 2mm 0 !important; }
+                        .footer-box { margin: 0 !important; }
+                        .footer-box h5 { margin: 0 !important; margin-bottom: 1mm !important; }
+                        .signature-line { margin: 1mm 0 !important; padding: 1mm 0 !important; }
+                        .company-info h1 { font-size: 1.2rem !important; margin: 0 !important; }
+                        .company-details { font-size: 0.75rem !important; line-height: 1.2 !important; }
+                        .terms-list li { margin: 0 !important; }
+                    }
                 </style>
                 <div class="invoice-container">
                     <div class="invoice-top-border"></div>
