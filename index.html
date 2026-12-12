@@ -2537,14 +2537,17 @@
                             <p><strong>Booking ID:</strong> ${booking.bookingId}</p>
                             <p><strong>Customer:</strong> ${booking.customerName}</p>
                             <p><strong>Phone:</strong> ${booking.customerPhone}</p>
-                            <p><strong>Check-in:</strong> ${booking.checkInDate}</p>
-                            <p><strong>Check-out:</strong> ${booking.checkOutDate}</p>
-                            <p><strong>Persons:</strong> ${booking.numberOfGuests}</p>
+                            <p><strong>Check-in:</strong> ${booking.checkInDate} (12:00 PM)</p>
+                            <p><strong>Check-out:</strong> ${booking.checkOutDate} (11:00 AM)</p>
+                            <p><strong>Persons:</strong> ${booking.numberOfGuests} | <strong>Nights:</strong> ${booking.nights}</p>
+                            <p><strong>Property:</strong> ${booking.selectedProperties?.map(p => p.propertyName).join(', ') || 'Premium'}</p>
                         </div>
                         <div style="background: #f0f9f8; padding: 1rem; border-radius: 8px; border-left: 4px solid #2ecc71;">
                             <h4 style="color: #2ecc71; margin-bottom: 1rem;">💰 TOTAL STAY AMOUNT</h4>
-                            <p><strong style="font-size: 1.5rem; color: #2ecc71;">₹${booking.totalAmount.toFixed(2)}</strong></p>
-                            <p style="color: #666; margin-top: 1rem; font-size: 0.9rem;">Total cost for ${booking.numberOfGuests} guest(s) for ${booking.nights} night(s)</p>
+                            <p style="margin-bottom: 0.5rem;"><strong>🍽️ Stay with Food:</strong> ₹${(booking.numberOfGuests * booking.ratePerPerson * booking.nights).toFixed(2)}</p>
+                            ${booking.extraServices && booking.extraServices.length > 0 ? booking.extraServices.map(s => `<p style="margin-bottom: 0.5rem;"><strong>${s.name}:</strong> ₹${s.amount.toFixed(2)}</p>`).join('') : ''}
+                            <hr style="margin: 0.5rem 0; border: none; border-top: 1px solid #ddd;">
+                            <p><strong style="font-size: 1.3rem; color: #2ecc71;">₹${booking.totalAmount.toFixed(2)}</strong></p>
                         </div>
                     </div>
 
@@ -4343,7 +4346,7 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>🏠 Room Accommodation</strong><br><span style="color: #666; font-size: 0.9rem;">${booking.selectedProperties?.map(p => p.propertyName).join(', ') || 'Premium Room'}</span></td>
+                                <td><strong>🍽️ Stay with Food</strong><br><span style="color: #666; font-size: 0.9rem;">${booking.selectedProperties?.map(p => p.propertyName).join(', ') || 'Premium'}</span></td>
                                 <td style="text-align: center;">${booking.numberOfGuests} × ${booking.nights}</td>
                                 <td style="text-align: right;">₹${booking.ratePerPerson?.toFixed(2)}</td>
                                 <td class="amount-col">₹${(booking.numberOfGuests * booking.ratePerPerson * booking.nights)?.toFixed(2)}</td>
