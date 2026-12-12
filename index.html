@@ -645,6 +645,60 @@
             display: none;
         }
 
+        /* MODAL POP-UP */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            overflow-y: auto;
+            padding: 2rem 1rem;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            hover: opacity 0.9;
+        }
+
+        .modal-close:hover {
+            opacity: 0.9;
+        }
+
         .form-section {
             background: linear-gradient(135deg, #f8f9fa 0%, #f0f4f8 100%);
             padding: 2rem;
@@ -789,6 +843,14 @@
                 <button class="clear-btn" onclick="clearPin()">Clear</button>
                 <button class="submit-btn" onclick="submitPin()">Submit</button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL FOR VOUCHERS & INVOICES -->
+    <div class="modal-overlay" id="voucherInvoiceModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeVoucherInvoiceModal()">✕</button>
+            <div id="voucherInvoiceContent"></div>
         </div>
     </div>
 
@@ -2013,6 +2075,23 @@
             }
         }
 
+        // MODAL FUNCTIONS
+        function showVoucherInvoiceModal(htmlContent) {
+            document.getElementById('voucherInvoiceContent').innerHTML = htmlContent;
+            document.getElementById('voucherInvoiceModal').classList.add('show');
+        }
+
+        function closeVoucherInvoiceModal() {
+            document.getElementById('voucherInvoiceModal').classList.remove('show');
+            document.getElementById('voucherInvoiceContent').innerHTML = '';
+        }
+
+        // Close modal when clicking overlay
+        document.addEventListener('click', (e) => {
+            const modal = document.getElementById('voucherInvoiceModal');
+            if (e.target === modal) closeVoucherInvoiceModal();
+        });
+
         function loadFromLocalStorage() {
             try {
                 const saved = localStorage.getItem('natureNestData');
@@ -2466,7 +2545,7 @@
 
                     <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem;">
                         <button class="btn btn-primary" onclick="window.print()" style="padding: 0.8rem 2rem; font-size: 1rem;">🖨️ Print Voucher</button>
-                        <button class="btn btn-secondary" onclick="document.getElementById('advanceVoucherPreview').classList.add('hidden')" style="padding: 0.8rem 2rem; font-size: 1rem;">✕ Close</button>
+                        <button class="btn btn-secondary" onclick="closeVoucherInvoiceModal()" style="padding: 0.8rem 2rem; font-size: 1rem;">✕ Close</button>
                     </div>
 
                     <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #eee; color: #999; font-size: 0.85rem;">
@@ -2477,16 +2556,8 @@
             `;
 
             try {
-                const element = document.getElementById('advanceVoucherPreview');
-                if (!element) {
-                    alert('❌ Error: Preview container not found!');
-                    console.error('advanceVoucherPreview element missing');
-                    return;
-                }
-                element.innerHTML = voucherHTML;
-                element.classList.remove('hidden');
-                element.scrollIntoView({ behavior: 'smooth' });
-                console.log('✓ Voucher displayed successfully');
+                showVoucherInvoiceModal(voucherHTML);
+                console.log('✓ Voucher displayed in modal');
             } catch (error) {
                 alert('❌ Error displaying voucher: ' + error.message);
                 console.error('Voucher display error:', error);
@@ -3665,8 +3736,8 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                             <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
                                 <span class="badge badge-info">${b.status}</span>
                                 <span class="badge" style="background: rgba(${paymentStatus.color === 'var(--success)' ? '39,174,96' : paymentStatus.color === 'var(--warning)' ? '243,156,18' : '231,76,60'}, 0.15); color: ${paymentStatus.color};">${paymentStatus.status}</span>
-                                <button class="btn btn-secondary btn-small" onclick="generateAdvanceVoucher('${b.id}'); switchTab('payments');">🎫 Voucher</button>
-                                <button class="btn btn-secondary btn-small" onclick="generateInvoice('${b.id}'); switchTab('payments');">📄 Invoice</button>
+                                <button class="btn btn-secondary btn-small" onclick="generateAdvanceVoucher('${b.id}')">🎫 Voucher</button>
+                                <button class="btn btn-secondary btn-small" onclick="generateInvoice('${b.id}')">📄 Invoice</button>
                                 <button class="btn btn-danger btn-small" onclick="deleteBooking('${b.id}')">Delete</button>
                             </div>
                         </div>
@@ -4312,28 +4383,14 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                         <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.95rem;">Thank you for choosing Nature's Nest! We look forward to serving you again.</p>
                         <p style="color: #999; font-size: 0.85rem;">This is a computer-generated invoice. No signature required.</p>
                         <button class="btn btn-primary" onclick="window.print()" style="margin-top: 1rem;">🖨️ Print Invoice</button>
-                        <button class="btn btn-secondary" onclick="document.getElementById('invoicePreview').style.display='none'" style="margin-top: 1rem;">✕ Close</button>
+                        <button class="btn btn-secondary" onclick="closeVoucherInvoiceModal()" style="margin-top: 1rem;">✕ Close</button>
                     </div>
                 </div>
             `;
 
             try {
-                // Find or create invoice container in payments section
-                let element = document.getElementById('invoicePreview');
-                if (!element) {
-                    const paymentsTab = document.getElementById('payments');
-                    if (!paymentsTab) {
-                        alert('❌ Error: Payments tab not found!');
-                        return;
-                    }
-                    element = document.createElement('div');
-                    element.id = 'invoicePreview';
-                    paymentsTab.appendChild(element);
-                }
-                element.innerHTML = invoiceHtml;
-                element.style.display = 'block';
-                element.scrollIntoView({ behavior: 'smooth' });
-                console.log('✓ Invoice displayed successfully');
+                showVoucherInvoiceModal(invoiceHtml);
+                console.log('✓ Invoice displayed in modal');
             } catch (error) {
                 alert('❌ Error displaying invoice: ' + error.message);
                 console.error('Invoice display error:', error);
