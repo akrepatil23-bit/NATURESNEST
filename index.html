@@ -812,7 +812,7 @@
             <button class="nav-btn" onclick="switchTab('enquiries')">📋 Enquiries</button>
             <button class="nav-btn" onclick="switchTab('bookings')">📅 Bookings</button>
             <button class="nav-btn" onclick="switchTab('customers')">👥 Customers</button>
-            <button class="nav-btn" onclick="switchTab('invoices_payments')">💼 Invoices & Payments</button>
+            <button class="nav-btn" onclick="switchTab('payments')">💳 Payments</button>
             <button class="nav-btn" onclick="switchTab('properties')">🏠 Properties</button>
             <button class="nav-btn" onclick="switchTab('staff_payroll')">👥 Staff & Payroll</button>
             <button class="nav-btn" onclick="switchTab('reconciliation')">🔍 Reconciliation</button>
@@ -2336,10 +2336,7 @@
             document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
 
             // Handle merged tabs
-            if (tab === 'invoices_payments') {
-                document.getElementById('invoices').classList.add('active');
-                document.getElementById('payments').classList.add('active');
-            } else if (tab === 'staff_payroll') {
+            if (tab === 'staff_payroll') {
                 document.getElementById('staff').classList.add('active');
                 document.getElementById('salaries').classList.add('active');
             } else if (tab === 'expenses_petty') {
@@ -2355,7 +2352,7 @@
             if (tab === 'enquiries') renderEnquiries();
             if (tab === 'bookings') renderBookings();
             if (tab === 'customers') renderCustomers();
-            if (tab === 'invoices_payments') { renderInvoices(); renderPaymentSummary(); }
+            if (tab === 'payments') renderPaymentSummary();
             if (tab === 'properties') renderProperties();
             if (tab === 'staff_payroll') { renderStaff(); renderSalaryPayments(); }
             if (tab === 'reconciliation') renderReconciliation();
