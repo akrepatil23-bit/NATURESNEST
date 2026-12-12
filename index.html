@@ -4316,9 +4316,12 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
 
             const invoiceHtml = `
                 <style>
-                    .invoice-container { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #333; background: white; padding: 1.5rem; border-radius: 12px; max-width: 900px; margin: 1.5rem auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
-                    .invoice-top-border { background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%); height: 3px; margin-bottom: 1.5rem; display: none; }
-                    .invoice-company-header { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; align-items: start; }
+                    body { margin: 0; padding: 0; }
+                    .invoice-container { font-family: Arial, sans-serif; color: #333; background: white; }
+                    .invoice-header { background: #2ecc71; color: white; padding: 10px 15px; text-align: left; }
+                    .invoice-header h1 { margin: 5px 0; font-size: 20px; }
+                    .invoice-header p { margin: 2px 0; font-size: 11px; }
+                    .invoice-company-header { display: none; }
                     .company-info h1 { color: var(--primary); font-size: 2rem; margin: 0 0 0.5rem 0; }
                     .company-details { font-size: 0.9rem; color: #666; line-height: 1.8; }
                     .invoice-meta { text-align: right; }
@@ -4378,90 +4381,28 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                         .terms-list li { margin: 0 !important; }
                     }
                 </style>
-                <div class="invoice-container">
-                    <div class="invoice-top-border"></div>
-
-                    <div style="text-align: center; margin-bottom: 1.5rem; border-bottom: 3px solid #2ecc71; padding-bottom: 1rem;">
-                        <img src="https://akrepatil23-bit.github.io/NATURESNEST/logo.jpeg" style="max-width: 120px; height: auto; margin-bottom: 1rem;">
-                        <p style="color: #666; margin: 0; font-size: 1.1rem;">BOOKING INVOICE</p>
+                <div class="invoice-container" style="padding: 15px;">
+                    <div class="invoice-header">
+                        <h1>🌿 Nature's Nest - Premium Property Management</h1>
+                        <p><strong>${booking.bookingId} | ${booking.customerName} | ${booking.customerPhone}</strong></p>
                     </div>
 
-                    <div class="invoice-company-header">
-                        <div class="company-info">
-                            <h1>🌿 Nature's Nest</h1>
-                            <div class="company-details">
-                                <p><strong>Premium Property Management</strong></p>
-                                <p>📍 Multiple Locations</p>
-                                <p>📧 naturesnestwada@gmail.com</p>
-                                <p>📱 +91-9121314071 / +91-9121314072</p>
-                                <p>🏢 GSTIN: 27EHTPA7875K1ZG</p>
-                            </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 10px 0; font-size: 11px;">
+                        <div>
+                            <p><strong>✓ Check-in:</strong> ${booking.checkInDate} 12:00</p>
+                            <p><strong>✓ Check-out:</strong> ${booking.checkOutDate} 11:00</p>
                         </div>
-                        <div class="invoice-meta">
-                            <div class="invoice-meta-item">
-                                <span class="invoice-meta-label">Invoice #</span>
-                                <span class="invoice-meta-value">${booking.bookingId}</span>
-                            </div>
-                            <div class="invoice-meta-item">
-                                <span class="invoice-meta-label">Issue Date</span>
-                                <span class="invoice-meta-value">${invoiceDate.toLocaleDateString('en-IN')}</span>
-                            </div>
-                            <div class="invoice-meta-item">
-                                <span class="invoice-meta-label">Due Date</span>
-                                <span class="invoice-meta-value">${dueDate.toLocaleDateString('en-IN')}</span>
-                            </div>
-                            <div class="invoice-meta-item">
-                                <span class="invoice-meta-label">Status</span>
-                                <span class="invoice-meta-value" style="color: #27ae60;">ACTIVE</span>
-                            </div>
+                        <div style="text-align: right;">
+                            <p><strong>Persons:</strong> ${booking.numberOfGuests}</p>
+                            <p><strong>Nights:</strong> ${booking.nights}</p>
                         </div>
                     </div>
 
-                    <div class="bill-ship-container">
-                        <div class="bill-ship-box">
-                            <h4>📋 Bill To</h4>
-                            <p><strong>${booking.customerName}</strong></p>
-                            <p>📱 ${booking.customerPhone}</p>
-                            ${booking.customerEmail ? `<p>📧 ${booking.customerEmail}</p>` : ''}
-                            ${booking.customerGST ? `<p><strong>GST:</strong> ${booking.customerGST}</p>` : ''}
-                            <p><strong>Guests:</strong> ${booking.numberOfGuests}</p>
-                        </div>
-                        <div class="bill-ship-box">
-                            <h4>🏨 Booking Details</h4>
-                            <p><strong>Check-in:</strong> ${booking.checkInDate}</p>
-                            ${booking.checkInTime ? `<p style="margin-left: 1rem;">Time: ${booking.checkInTime}</p>` : ''}
-                            <p><strong>Check-out:</strong> ${booking.checkOutDate}</p>
-                            ${booking.checkOutTime ? `<p style="margin-left: 1rem;">Time: ${booking.checkOutTime}</p>` : ''}
-                            <p><strong>Duration:</strong> ${booking.nights} night(s)</p>
-                        </div>
+                    <div style="border: 1px solid #ddd; padding: 10px; margin: 10px 0; font-size: 11px;">
+                        <p style="margin: 3px 0;"><strong>Subtotal:</strong> <span style="float: right;">₹${booking.totalAmount?.toFixed(2)}</span></p>
+                        <p style="margin: 3px 0;"><strong>GST (5%):</strong> <span style="float: right;">₹${gst.toFixed(2)}</span></p>
+                        <p style="margin: 3px 0; padding-top: 5px; border-top: 1px solid #ddd;"><strong>TOTAL:</strong> <span style="float: right; font-size: 13px; color: #2ecc71;"><strong>₹${finalAmount.toFixed(2)}</strong></span></p>
                     </div>
-
-                    <table class="items-table">
-                        <thead>
-                            <tr>
-                                <th style="width: 50%;">Description</th>
-                                <th style="width: 15%; text-align: center;">Quantity</th>
-                                <th style="width: 20%; text-align: right;">Unit Price</th>
-                                <th style="width: 15%; text-align: right;">Amount</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>🍽️ Stay with Food</strong><br><span style="color: #666; font-size: 0.9rem;">${booking.selectedProperties?.map(p => p.propertyName).join(', ') || 'Premium'}</span></td>
-                                <td style="text-align: center;">${booking.numberOfGuests} × ${booking.nights}</td>
-                                <td style="text-align: right;">₹${booking.ratePerPerson?.toFixed(2)}</td>
-                                <td class="amount-col">₹${(booking.numberOfGuests * booking.ratePerPerson * booking.nights)?.toFixed(2)}</td>
-                            </tr>
-                            ${booking.extraServices?.map(s => `
-                                <tr>
-                                    <td><strong>🎁 ${s.name}</strong></td>
-                                    <td style="text-align: center;">1</td>
-                                    <td style="text-align: right;">₹${s.amount?.toFixed(2)}</td>
-                                    <td class="amount-col">₹${s.amount?.toFixed(2)}</td>
-                                </tr>
-                            `).join('') || ''}
-                        </tbody>
-                    </table>
 
                     <div class="summary-section">
                         <div class="summary-left"></div>
