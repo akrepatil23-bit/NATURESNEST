@@ -2449,7 +2449,8 @@
             if (!booking) return;
 
             const advance = booking.advanceAmount || 0;
-            const gst = advance * 0.05;
+            const applyGST = confirm('Apply 5% GST to advance payment?');
+            const gst = applyGST ? advance * 0.05 : 0;
             const totalWithGST = advance + gst;
             const balance = booking.totalAmount - advance;
             const logoUrl = 'https://akrepatil23-bit.github.io/NATURESNEST/logo.jpeg';
@@ -2485,12 +2486,12 @@
                                 <td style="padding: 0.8rem 0;"><strong>Advance Amount Received:</strong></td>
                                 <td style="text-align: right; padding: 0.8rem 0;"><strong style="font-size: 1.1rem;">₹${advance.toFixed(2)}</strong></td>
                             </tr>
-                            <tr>
+                            ${applyGST ? `<tr>
                                 <td style="padding: 0.8rem 0;">GST (5%):</td>
                                 <td style="text-align: right; padding: 0.8rem 0;">₹${gst.toFixed(2)}</td>
-                            </tr>
+                            </tr>` : ''}
                             <tr style="border-top: 2px solid #27ae60; border-bottom: 2px solid #27ae60;">
-                                <td style="padding: 1rem 0;"><strong>Total with GST:</strong></td>
+                                <td style="padding: 1rem 0;"><strong>${applyGST ? 'Total with GST:' : 'Total Amount:'}</strong></td>
                                 <td style="text-align: right; padding: 1rem 0;"><strong style="font-size: 1.3rem; color: #27ae60;">₹${totalWithGST.toFixed(2)}</strong></td>
                             </tr>
                         </table>
