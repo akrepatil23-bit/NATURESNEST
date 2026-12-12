@@ -2475,9 +2475,21 @@
                 </div>
             `;
 
-            document.getElementById('advanceVoucherPreview').innerHTML = voucherHTML;
-            document.getElementById('advanceVoucherPreview').classList.remove('hidden');
-            document.getElementById('advanceVoucherPreview').scrollIntoView({ behavior: 'smooth' });
+            try {
+                const element = document.getElementById('advanceVoucherPreview');
+                if (!element) {
+                    alert('❌ Error: Preview container not found!');
+                    console.error('advanceVoucherPreview element missing');
+                    return;
+                }
+                element.innerHTML = voucherHTML;
+                element.classList.remove('hidden');
+                element.scrollIntoView({ behavior: 'smooth' });
+                console.log('✓ Voucher displayed successfully');
+            } catch (error) {
+                alert('❌ Error displaying voucher: ' + error.message);
+                console.error('Voucher display error:', error);
+            }
         }
 
         function generateBookingVoucher(bookingId) {
@@ -4304,14 +4316,27 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                 </div>
             `;
 
-            if (!document.getElementById('invoicePreview')) {
-                const container = document.createElement('div');
-                container.id = 'invoicePreview';
-                container.style.display = 'block';
-                document.getElementById('payments').appendChild(container);
+            try {
+                // Find or create invoice container in payments section
+                let element = document.getElementById('invoicePreview');
+                if (!element) {
+                    const paymentsTab = document.getElementById('payments');
+                    if (!paymentsTab) {
+                        alert('❌ Error: Payments tab not found!');
+                        return;
+                    }
+                    element = document.createElement('div');
+                    element.id = 'invoicePreview';
+                    paymentsTab.appendChild(element);
+                }
+                element.innerHTML = invoiceHtml;
+                element.style.display = 'block';
+                element.scrollIntoView({ behavior: 'smooth' });
+                console.log('✓ Invoice displayed successfully');
+            } catch (error) {
+                alert('❌ Error displaying invoice: ' + error.message);
+                console.error('Invoice display error:', error);
             }
-            document.getElementById('invoicePreview').innerHTML = invoiceHtml;
-            document.getElementById('invoicePreview').scrollIntoView({ behavior: 'smooth' });
         }
 
         function renderInvoices() {
