@@ -743,6 +743,31 @@
             .main { margin: 0; padding: 0; }
         }
     </style>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCctkLqPNERQq4GFGHAk8zIKxY9RYxuTc",
+            authDomain: "naturesnest-69ce9.firebaseapp.com",
+            projectId: "naturesnest-69ce9",
+            storageBucket: "naturesnest-69ce9.firebasestorage.app",
+            messagingSenderId: "764508582363",
+            appId: "1:764508582363:web:ac637482b33adbf5f377fe",
+            databaseURL: "https://naturesnest-69ce9-default-rtdb.asia-southeast1.firebasedatabase.app"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Store Firebase instance globally
+        window.firebase = { app, database, ref, set, onValue };
+        console.log("✓ Firebase initialized");
+    </script>
 </head>
 <body>
     <!-- LOGIN SCREEN -->
@@ -2052,6 +2077,10 @@
                 db.lastSaved = new Date().toISOString();
                 localStorage.setItem('natureNestData', JSON.stringify(db));
                 updateSyncStatus('✓ Saved locally', 'success');
+                // Auto-sync to Firebase if logged in
+                if (currentUser && window.firebase) {
+                    syncToFirebase();
+                }
             } catch (e) {
                 console.error('LocalStorage save failed:', e);
                 updateSyncStatus('⚠ Save failed', 'error');
@@ -2073,6 +2102,48 @@
             return false;
         }
 
+        // Firebase Sync Functions
+        async function syncToFirebase() {
+            try {
+                if (!window.firebase || !currentUser) return;
+                const { database, ref, set } = window.firebase;
+                const dataRef = ref(database, `apps/NaturesNest/${currentUser.role}/${currentUser.pin}`);
+                await set(dataRef, db);
+                updateSyncStatus('✓ Synced to Firebase', 'success');
+            } catch (e) {
+                console.error('Firebase sync error:', e);
+                updateSyncStatus('⚠ Firebase sync failed', 'error');
+            }
+        }
+
+        async function loadFromFirebase() {
+            try {
+                if (!window.firebase || !currentUser) return false;
+                const { database, ref, onValue } = window.firebase;
+                const dataRef = ref(database, `apps/NaturesNest/${currentUser.role}/${currentUser.pin}`);
+
+                return new Promise((resolve) => {
+                    onValue(dataRef, (snapshot) => {
+                        if (snapshot.exists()) {
+                            Object.assign(db, snapshot.val());
+                            updateSyncStatus('✓ Loaded from Firebase', 'success');
+                            renderDashboard();
+                            resolve(true);
+                        } else {
+                            resolve(false);
+                        }
+                    }, (error) => {
+                        console.error('Firebase load error:', error);
+                        updateSyncStatus('⚠ Firebase load failed', 'error');
+                        resolve(false);
+                    });
+                });
+            } catch (e) {
+                console.error('Firebase load error:', e);
+                updateSyncStatus('⚠ Firebase load failed', 'error');
+                return false;
+            }
+        }
 
         function updateSyncStatus(message, status) {
             const syncEl = document.getElementById('syncStatus');
