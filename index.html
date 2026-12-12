@@ -4285,11 +4285,16 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                 return words.trim() + ' only';
             }
 
+            const logoUrl = 'https://akrepatil23-bit.github.io/NATURESNEST/logo.jpeg';
             const invoiceHtml = `
 <div style="font-family: Arial, sans-serif; background: white; padding: 20px; color: #333; line-height: 1.4;">
-    <div style="background: #2ecc71; color: white; padding: 10px; margin: -20px -20px 10px -20px; text-align: left;">
-        <h1 style="margin: 5px 0; font-size: 20px;">🌿 Nature's Nest - Premium Property Management</h1>
-        <p style="margin: 2px 0; font-size: 11px;"><strong>${booking.bookingId} | ${booking.customerName} | ${booking.customerPhone}</strong></p>
+    <div style="background: #2ecc71; color: white; padding: 15px; margin: -20px -20px 15px -20px; display: grid; grid-template-columns: auto 1fr; gap: 15px; align-items: center;">
+        <img src="${logoUrl}" style="max-width: 60px; height: auto;">
+        <div>
+            <h1 style="margin: 0; font-size: 20px;">Nature's Nest</h1>
+            <p style="margin: 2px 0; font-size: 11px;">Premium Property Management</p>
+            <p style="margin: 2px 0; font-size: 11px;"><strong>${booking.bookingId} | ${booking.customerName} | ${booking.customerPhone}</strong></p>
+        </div>
     </div>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 10px 0; font-size: 11px;">
