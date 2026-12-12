@@ -1897,11 +1897,12 @@
             const gst = advance * 0.05;
             const totalWithGST = advance + gst;
             const balance = booking.totalAmount - advance;
+            const logoUrl = 'https://raw.githubusercontent.com/akrepatil23-bit/NATURESNEST/main/logo.jpeg';
 
             const voucherHTML = `
                 <div style="background: white; padding: 2rem; border-radius: 12px; max-width: 900px; margin: 2rem auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
                     <div style="text-align: center; margin-bottom: 2rem; border-bottom: 3px solid #2ecc71; padding-bottom: 1rem;">
-                        <h1 style="color: #2ecc71; margin: 0 0 0.5rem 0;">Nature's Nest</h1>
+                        <img src="${logoUrl}" style="max-width: 150px; height: auto; margin-bottom: 1rem;">
                         <p style="color: #666; margin: 0; font-size: 1.1rem;">ADVANCE BOOKING VOUCHER</p>
                     </div>
 
@@ -1961,6 +1962,96 @@
             document.getElementById('advanceVoucherPreview').innerHTML = voucherHTML;
             document.getElementById('advanceVoucherPreview').classList.remove('hidden');
             document.getElementById('advanceVoucherPreview').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateBookingVoucher(bookingId) {
+            const booking = db.bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+
+            const logoUrl = 'https://raw.githubusercontent.com/akrepatil23-bit/NATURESNEST/main/logo.jpeg';
+            const voucherHTML = `
+                <div style="background: white; padding: 2rem; border-radius: 12px; max-width: 900px; margin: 2rem auto; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+                    <div style="text-align: center; margin-bottom: 2rem; border-bottom: 3px solid #3498db; padding-bottom: 1rem;">
+                        <img src="${logoUrl}" style="max-width: 150px; height: auto; margin-bottom: 1rem;">
+                        <p style="color: #666; margin: 0; font-size: 1.1rem;">BOOKING VOUCHER</p>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                        <div>
+                            <h4 style="color: #3498db; margin-bottom: 1rem;">📌 GUEST INFORMATION</h4>
+                            <p><strong>Booking ID:</strong> ${booking.bookingId}</p>
+                            <p><strong>Guest Name:</strong> ${booking.customerName}</p>
+                            <p><strong>Phone:</strong> ${booking.customerPhone}</p>
+                            <p><strong>Email:</strong> ${booking.customerEmail || '-'}</p>
+                            <p><strong>GST Number:</strong> ${booking.customerGST || '-'}</p>
+                        </div>
+                        <div style="background: #ecf0f1; padding: 1rem; border-radius: 8px;">
+                            <h4 style="color: #3498db; margin-bottom: 1rem;">📍 STAY DETAILS</h4>
+                            <p><strong>Check-in:</strong> ${booking.checkInDate} ${booking.checkInTime || '-'}</p>
+                            <p><strong>Check-out:</strong> ${booking.checkOutDate} ${booking.checkOutTime || '-'}</p>
+                            <p><strong>Number of Guests:</strong> ${booking.numberOfGuests}</p>
+                            <p><strong>Number of Nights:</strong> ${booking.nights}</p>
+                            <p><strong>Properties:</strong> ${booking.selectedProperties.map(p => p.propertyName).join(', ') || '-'}</p>
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #e3f2fd 0%, #f0f9ff 100%); padding: 1.5rem; border-radius: 8px; border-left: 5px solid #3498db; margin-bottom: 2rem;">
+                        <h3 style="color: #2980b9; margin-top: 0; margin-bottom: 1rem;">💰 PRICING DETAILS</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 0.8rem 0;"><strong>Rate per Person per Night:</strong></td>
+                                <td style="text-align: right; padding: 0.8rem 0;">₹${booking.ratePerPerson.toFixed(2)}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.8rem 0;">Persons × Nights (${booking.numberOfGuests} × ${booking.nights}):</td>
+                                <td style="text-align: right; padding: 0.8rem 0;">₹${(booking.ratePerPerson * booking.numberOfGuests * booking.nights).toFixed(2)}</td>
+                            </tr>
+                            ${booking.foodRevenue > 0 ? `<tr>
+                                <td style="padding: 0.8rem 0;">Food Revenue:</td>
+                                <td style="text-align: right; padding: 0.8rem 0;">₹${booking.foodRevenue.toFixed(2)}</td>
+                            </tr>` : ''}
+                            <tr style="border-top: 2px solid #3498db; border-bottom: 2px solid #3498db;">
+                                <td style="padding: 1rem 0;"><strong>TOTAL AMOUNT:</strong></td>
+                                <td style="text-align: right; padding: 1rem 0;"><strong style="font-size: 1.3rem; color: #3498db;">₹${booking.totalAmount.toFixed(2)}</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                        <div style="background: linear-gradient(135deg, #fff3cd 0%, #fff8e7 100%); padding: 1rem; border-radius: 8px; border-left: 4px solid #f39c12;">
+                            <h4 style="color: #856404; margin-top: 0; margin-bottom: 0.5rem;">💵 Advance Paid</h4>
+                            <p style="margin: 0; font-size: 1.2rem; color: #856404;"><strong>₹${(booking.advanceAmount || 0).toFixed(2)}</strong></p>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #d4edda 0%, #e8f5e9 100%); padding: 1rem; border-radius: 8px; border-left: 4px solid #27ae60;">
+                            <h4 style="color: #155724; margin-top: 0; margin-bottom: 0.5rem;">⏳ Balance Due</h4>
+                            <p style="margin: 0; font-size: 1.2rem; color: #155724;"><strong>₹${(booking.totalAmount - (booking.advanceAmount || 0)).toFixed(2)}</strong></p>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; padding: 1.5rem; background: #f8f9fa; border-radius: 8px; margin-bottom: 2rem;">
+                        <p style="margin: 0; color: #666;"><strong>Status:</strong> <span style="color: var(--primary); font-weight: bold;">${booking.status}</span></p>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem;">
+                        <button class="btn btn-primary" onclick="window.print()" style="padding: 0.8rem 2rem; font-size: 1rem;">🖨️ Print Voucher</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('bookingVoucherPreview').classList.add('hidden')" style="padding: 0.8rem 2rem; font-size: 1rem;">✕ Close</button>
+                    </div>
+
+                    <div style="text-align: center; padding-top: 2rem; border-top: 1px solid #eee; color: #999; font-size: 0.85rem;">
+                        <p style="margin: 0.5rem 0;">Computer-generated Booking Voucher</p>
+                        <p style="margin: 0.5rem 0;">Issued on: ${new Date().toLocaleDateString('en-IN')}</p>
+                    </div>
+                </div>
+            `;
+
+            const previewDiv = document.getElementById('bookingVoucherPreview') || document.createElement('div');
+            previewDiv.id = 'bookingVoucherPreview';
+            previewDiv.innerHTML = voucherHTML;
+            previewDiv.classList.remove('hidden');
+            if (!document.getElementById('bookingVoucherPreview')) {
+                document.getElementById('bookings').appendChild(previewDiv);
+            }
+            previewDiv.scrollIntoView({ behavior: 'smooth' });
         }
 
         function getPaymentStatus(booking) {
@@ -2504,9 +2595,10 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                                 <h3 style="color: var(--primary-dark); margin-bottom: 0.3rem;">${b.bookingId}</h3>
                                 <p style="color: var(--text-light); margin: 0;"><strong>${b.customerName}</strong> • ${b.customerPhone}</p>
                             </div>
-                            <div style="display: flex; gap: 0.8rem; align-items: center;">
+                            <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap;">
                                 <span class="badge badge-info">${b.status}</span>
                                 <span class="badge" style="background: rgba(${paymentStatus.color === 'var(--success)' ? '39,174,96' : paymentStatus.color === 'var(--warning)' ? '243,156,18' : '231,76,60'}, 0.15); color: ${paymentStatus.color};">${paymentStatus.status}</span>
+                                <button class="btn btn-secondary btn-small" onclick="generateBookingVoucher('${b.id}')">🎫 Voucher</button>
                                 <button class="btn btn-secondary btn-small" onclick="generateInvoice('${b.id}')">Invoice</button>
                                 <button class="btn btn-danger btn-small" onclick="deleteBooking('${b.id}')">Delete</button>
                             </div>
