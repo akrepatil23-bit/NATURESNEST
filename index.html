@@ -701,24 +701,62 @@
 
         /* A4 PRINT STYLES */
         @media print {
-            body * {
-                visibility: hidden;
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
             }
-            .modal-content, .modal-content * {
-                visibility: visible;
+
+            body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
             }
+
+            #voucherInvoiceModal {
+                position: static !important;
+                display: block !important;
+                background: white !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+
+            .modal-overlay {
+                position: static !important;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                bottom: auto !important;
+                background: white !important;
+                display: block !important;
+                padding: 0 !important;
+                z-index: 0 !important;
+            }
+
             .modal-content {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 210mm;
-                height: 297mm;
-                padding: 1cm;
-                box-shadow: none;
-                page-break-after: always;
+                position: static !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                max-width: 100% !important;
+                max-height: 100% !important;
+                margin: 0 !important;
+                padding: 15mm !important;
+                box-shadow: none !important;
+                page-break-after: always !important;
+                page-break-inside: avoid !important;
+                background: white !important;
             }
+
             .modal-close {
                 display: none !important;
+            }
+
+            button {
+                display: none !important;
+            }
+
+            .invoice-container, .modal-content > div {
+                page-break-inside: avoid !important;
             }
         }
 
