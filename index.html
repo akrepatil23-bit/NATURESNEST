@@ -2341,10 +2341,19 @@
 
         function generateAdvanceVoucher(bookingId) {
             const booking = db.bookings.find(b => b.id === bookingId);
-            if (!booking) return;
+            if (!booking) {
+                alert('❌ Booking not found');
+                return;
+            }
 
             const advance = booking.advanceAmount || 0;
-            const applyGST = confirm('Apply 5% GST to advance payment?');
+            if (advance === 0) {
+                alert('❌ No advance payment recorded for this booking');
+                return;
+            }
+
+            // Ask for GST with better UX
+            const applyGST = confirm('Apply 5% GST to advance payment?\n\nOK = With GST\nCancel = Without GST');
             const gst = applyGST ? advance * 0.05 : 0;
             const totalWithGST = advance + gst;
             const balance = booking.totalAmount - advance;
@@ -4234,14 +4243,19 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                         <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.95rem;">Thank you for choosing Nature's Nest! We look forward to serving you again.</p>
                         <p style="color: #999; font-size: 0.85rem;">This is a computer-generated invoice. No signature required.</p>
                         <button class="btn btn-primary" onclick="window.print()" style="margin-top: 1rem;">🖨️ Print Invoice</button>
-                        <button class="btn btn-secondary" onclick="document.getElementById('invoicePreview').classList.add('hidden')" style="margin-top: 1rem;">✕ Close</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('invoicePreview').style.display='none'" style="margin-top: 1rem;">✕ Close</button>
                     </div>
                 </div>
             `;
 
+            if (!document.getElementById('invoicePreview')) {
+                const container = document.createElement('div');
+                container.id = 'invoicePreview';
+                container.style.display = 'block';
+                document.getElementById('payments').appendChild(container);
+            }
             document.getElementById('invoicePreview').innerHTML = invoiceHtml;
-            document.getElementById('invoicePreview').classList.remove('hidden');
-            document.getElementById('invoicePreview').scrollIntoView();
+            document.getElementById('invoicePreview').scrollIntoView({ behavior: 'smooth' });
         }
 
         function renderInvoices() {
