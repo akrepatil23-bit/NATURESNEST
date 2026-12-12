@@ -699,6 +699,29 @@
             opacity: 0.9;
         }
 
+        /* A4 PRINT STYLES */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .modal-content, .modal-content * {
+                visibility: visible;
+            }
+            .modal-content {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 210mm;
+                height: 297mm;
+                padding: 1cm;
+                box-shadow: none;
+                page-break-after: always;
+            }
+            .modal-close {
+                display: none !important;
+            }
+        }
+
         .form-section {
             background: linear-gradient(135deg, #f8f9fa 0%, #f0f4f8 100%);
             padding: 2rem;
@@ -4172,7 +4195,8 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
             const booking = db.bookings.find(b => b.id === bookingId);
             if (!booking) return;
 
-            const gst = booking.totalAmount * 0.05;
+            const applyGST = confirm('Apply 5% GST to invoice?\n\nOK = With GST\nCancel = Without GST');
+            const gst = applyGST ? booking.totalAmount * 0.05 : 0;
             const finalAmount = booking.totalAmount + gst;
             const invoiceDate = new Date();
             const dueDate = new Date(invoiceDate.getTime() + 30 * 24 * 60 * 60 * 1000);
@@ -4253,6 +4277,10 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                 </style>
                 <div class="invoice-container">
                     <div class="invoice-top-border"></div>
+
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <img src="https://akrepatil23-bit.github.io/NATURESNEST/logo.jpeg" style="max-width: 150px; height: auto;">
+                    </div>
 
                     <div class="invoice-company-header">
                         <div class="company-info">
@@ -4338,10 +4366,13 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
                                 <span>Subtotal:</span>
                                 <span>₹${booking.totalAmount?.toFixed(2)}</span>
                             </div>
-                            <div class="summary-row">
+                            ${applyGST ? `<div class="summary-row">
                                 <span>GST (5%):</span>
                                 <span>₹${gst.toFixed(2)}</span>
-                            </div>
+                            </div>` : `<div class="summary-row" style="color: #999;">
+                                <span>GST (5%):</span>
+                                <span>Not Applied</span>
+                            </div>`}
                             <div class="summary-row total">
                                 <span>TOTAL AMOUNT:</span>
                                 <span>₹${finalAmount.toFixed(2)}</span>
