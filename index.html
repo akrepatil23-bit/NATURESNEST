@@ -779,6 +779,7 @@
             <div style="text-align: right;">
                 <p style="margin-bottom: 0.5rem;"><strong id="userInfo">User</strong> | <small id="syncStatus" style="font-size: 0.85rem;">Loading...</small></p>
                 <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                    <button class="btn btn-secondary" onclick="backupToGoogleSheets()" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;">💾 Backup</button>
                     <button class="btn btn-secondary" onclick="logout()" style="font-size: 0.75rem; padding: 0.4rem 0.8rem;">Logout</button>
                 </div>
             </div>
@@ -1815,6 +1816,49 @@
                 syncEl.textContent = message;
                 syncEl.style.color = status === 'success' ? 'var(--success)' : 'var(--danger)';
             }
+        }
+
+        function backupToGoogleSheets() {
+            const appScriptUrl = 'https://script.google.com/macros/s/AKfycbzZ2WRq0t0phJcVxKdQrHXMedZ1DBdvMshIyWOOG7M-FDJsb9mA6nLdjSggIlSLjx9e/exec';
+
+            const backupData = {
+                bookings: db.bookings,
+                payments: db.payments,
+                expenses: db.expenses,
+                properties: db.properties,
+                staff: db.staff,
+                timestamp: new Date().toISOString()
+            };
+
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = '⏳ Backing up...';
+            button.disabled = true;
+
+            fetch(appScriptUrl, {
+                method: 'POST',
+                body: JSON.stringify(backupData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('✅ Backup successful!\n\nData sent to Google Sheets');
+                    button.textContent = '✓ Backed up';
+                    setTimeout(() => {
+                        button.textContent = originalText;
+                        button.disabled = false;
+                    }, 2000);
+                } else {
+                    alert('❌ Backup failed: ' + (data.error || 'Unknown error'));
+                    button.textContent = originalText;
+                    button.disabled = false;
+                }
+            })
+            .catch(error => {
+                alert('❌ Error: ' + error.message);
+                button.textContent = originalText;
+                button.disabled = false;
+            });
         }
 
         function initializeApp() {
