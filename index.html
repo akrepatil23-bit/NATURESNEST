@@ -714,23 +714,26 @@
             }
 
             /* HIDE ALL APP ELEMENTS */
-            header { display: none !important; }
+            #loginScreen { display: none !important; }
             nav { display: none !important; }
+            main.main { display: none !important; }
             .header { display: none !important; }
             .navbar { display: none !important; }
             .sidebar { display: none !important; }
-            .main-content { display: none !important; }
-            #mainContent { display: none !important; }
             #dashboard { display: none !important; }
             #bookings { display: none !important; }
             #payments { display: none !important; }
             #expenses { display: none !important; }
+            #properties { display: none !important; }
+            #enquiries { display: none !important; }
+            #customers { display: none !important; }
             .tab-content { display: none !important; }
-            button:not(.btn) { display: none !important; }
 
             /* SHOW ONLY MODAL */
-            .modal-overlay { display: block !important; }
+            body { background: white !important; }
+            body > * { display: none !important; }
             #voucherInvoiceModal { display: block !important; }
+            .modal-overlay { display: block !important; }
 
             #voucherInvoiceModal {
                 position: static !important;
