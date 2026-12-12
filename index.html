@@ -3867,10 +3867,10 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
             invoiceCharges = [];
             document.getElementById('invoiceEditor').classList.add('hidden');
             document.getElementById('invoiceFormContent').style.display = 'none';
-            renderInvoiceRegister();
+            // renderInvoiceRegister(); // Invoices tab removed
             updateDashboard();
             saveToLocalStorage();
-            alert('✓ Invoice saved to register!');
+            alert('✓ Invoice saved!');
         }
 
         function previewInvoice() {
