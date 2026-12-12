@@ -1862,7 +1862,32 @@
                 { id: '5', name: 'NK Lawns', bedrooms: 5, location: 'Garden Area' }
             ],
             enquiries: [],
-            bookings: [],
+            bookings: [
+                {
+                    id: 'BK001',
+                    bookingId: 'BK-2026-001',
+                    customerName: 'Raj Patel',
+                    customerPhone: '9876543210',
+                    customerEmail: 'raj@example.com',
+                    customerGST: '27EHTPA7875K1ZG',
+                    checkInDate: '2026-12-20',
+                    checkInTime: '12:00',
+                    checkOutDate: '2026-12-23',
+                    checkOutTime: '11:00',
+                    numberOfGuests: 2,
+                    ratePerPerson: 5000,
+                    nights: 2,
+                    totalAmount: 20000,
+                    advanceAmount: 10000,
+                    advanceMethod: 'Bank Transfer',
+                    paymentStatus: 'partial',
+                    selectedProperties: [{id: '1', propertyName: 'Ambhai Farmhouse'}],
+                    extraServices: [{name: 'Airport Pickup', amount: 500}],
+                    foodRevenue: 1000,
+                    status: 'confirmed',
+                    createdDate: new Date().toISOString()
+                }
+            ],
             staff: [],
             attendance: [],
             salaryPayments: [],
