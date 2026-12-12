@@ -1839,8 +1839,10 @@
             document.getElementById('loginScreen').classList.add('hidden');
             document.getElementById('mainApp').style.display = 'block';
             document.getElementById('userInfo').textContent = currentUser.name + ' (' + currentUser.role + ')';
+            loadFromLocalStorage();
             updateDashboard();
             renderMonthlySummary();
+            renderBookings();
         }
 
         function logout() {
