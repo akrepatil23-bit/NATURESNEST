@@ -1982,6 +1982,7 @@
 
             const tableHtml = categories.map(cat => {
                 const data = categoryBreakdown[cat];
+                if (!data || data.amount === 0) return ''; // Skip empty categories
                 const paymentMethodText = `Bank: ${data.bankTransfer}, Cash: ${data.cash}, Petty Cash: ${data.pettyCash}`;
                 return `
                     <tr>
@@ -1990,7 +1991,7 @@
                         <td>${paymentMethodText}</td>
                     </tr>
                 `;
-            }).filter(html => categoryBreakdown[categories[categories.indexOf(html.match(/>(.*?)<\/strong>/)[1])]].amount > 0).join('');
+            }).join('');
 
             const noDataHtml = tableHtml || '<tr><td colspan="3" style="text-align: center; padding: 2rem;">No expenses for this month</td></tr>';
             document.getElementById('monthlyExpenseTable').innerHTML = noDataHtml;
