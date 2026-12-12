@@ -713,6 +713,25 @@
                 background: white !important;
             }
 
+            /* HIDE ALL APP ELEMENTS */
+            header { display: none !important; }
+            nav { display: none !important; }
+            .header { display: none !important; }
+            .navbar { display: none !important; }
+            .sidebar { display: none !important; }
+            .main-content { display: none !important; }
+            #mainContent { display: none !important; }
+            #dashboard { display: none !important; }
+            #bookings { display: none !important; }
+            #payments { display: none !important; }
+            #expenses { display: none !important; }
+            .tab-content { display: none !important; }
+            button:not(.btn) { display: none !important; }
+
+            /* SHOW ONLY MODAL */
+            .modal-overlay { display: block !important; }
+            #voucherInvoiceModal { display: block !important; }
+
             #voucherInvoiceModal {
                 position: static !important;
                 display: block !important;
@@ -738,14 +757,18 @@
                 width: 210mm !important;
                 max-width: 210mm !important;
                 margin: 0 !important;
-                padding: 5mm !important;
+                padding: 2mm !important;
                 box-shadow: none !important;
                 page-break-after: auto !important;
                 page-break-inside: avoid !important;
                 background: white !important;
                 overflow: hidden !important;
-                font-size: 6px !important;
+                font-size: 9px !important;
             }
+
+            /* HIDE BUTTONS IN PRINT */
+            button { display: none !important; }
+            .btn { display: none !important; }
 
             .modal-content img {
                 max-width: 25mm !important;
