@@ -2357,8 +2357,6 @@
             if (tab === 'staff_payroll') { renderStaff(); renderSalaryPayments(); }
             if (tab === 'reconciliation') renderReconciliation();
             if (tab === 'expenses_petty') { renderExpenses(); renderMonthlySummary(); renderPettyCash(); }
-            // Legacy support
-            if (tab === 'invoices') renderInvoices();
             if (tab === 'payments') renderPaymentSummary();
             if (tab === 'staff') renderStaff();
             if (tab === 'salaries') renderSalaryPayments();
@@ -4675,7 +4673,7 @@ Amit Kumar,9854321098,amit@email.com,GST789,2026-12-22,3:00 PM,2026-12-24,11:00 
         // Initial renders
         renderProperties();
         renderBookings();
-        renderInvoices();
+        // renderInvoices(); // Invoices tab removed - generate from booking sheet only
         renderInvoiceRegister();
         renderPaymentSummary();
         renderStaff();
