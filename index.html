@@ -3051,6 +3051,38 @@
 
             if (!confirm(`Convert enquiry from ${enquiry.customerName} to a booking?`)) return;
 
+            // Ask for advance payment (compulsory, but option to skip)
+            let advanceAmount = null;
+            while (advanceAmount === null) {
+                const advanceInput = prompt(
+                    `💰 ADVANCE PAYMENT REQUIRED\n\nTotal Booking Amount: ₹${enquiry.totalAmount.toFixed(2)}\n\nEnter advance amount:\n(Enter 0 to continue without advance)`,
+                    ''
+                );
+
+                if (advanceInput === null) return; // User cancelled dialog
+
+                const amount = parseFloat(advanceInput) || 0;
+
+                if (amount < 0) {
+                    alert('❌ Advance amount cannot be negative!');
+                    continue;
+                }
+
+                if (amount === 0) {
+                    // Ask for confirmation to skip advance
+                    if (confirm('⚠️ Continue booking WITHOUT advance payment?\n\nClick OK to proceed without advance,\nCancel to enter advance amount')) {
+                        advanceAmount = 0;
+                    }
+                    // If user cancels, loop continues and asks again
+                } else if (amount > enquiry.totalAmount) {
+                    if (confirm(`⚠️ Advance (₹${amount}) exceeds total amount (₹${enquiry.totalAmount.toFixed(2)})!\n\nProceed anyway?`)) {
+                        advanceAmount = amount;
+                    }
+                } else {
+                    advanceAmount = amount;
+                }
+            }
+
             // Create booking from enquiry
             const booking = {
                 id: Date.now().toString() + Math.random(),
@@ -3071,8 +3103,8 @@
                 foodCost: 0,
                 extraServices: [],
                 totalAmount: enquiry.totalAmount,
-                advanceAmount: 0,
-                balanceAmount: enquiry.totalAmount,
+                advanceAmount: advanceAmount,
+                balanceAmount: enquiry.totalAmount - advanceAmount,
                 status: 'confirmed'
             };
 
@@ -3082,7 +3114,8 @@
             db.bookings.push(booking);
             db.enquiries = db.enquiries.filter(e => e.id !== enquiryId);
 
-            alert(`✓ Enquiry converted to booking!\nBooking ID: ${booking.bookingId}`);
+            const advanceMsg = advanceAmount > 0 ? `\nAdvance Received: ₹${advanceAmount.toFixed(2)}\nBalance Due: ₹${booking.balanceAmount.toFixed(2)}` : '\n(No advance payment collected)';
+            alert(`✓ Enquiry converted to booking!\nBooking ID: ${booking.bookingId}${advanceMsg}`);
             renderEnquiries();
             renderBookings();
             updateDashboard();
