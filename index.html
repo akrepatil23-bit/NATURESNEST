@@ -2203,28 +2203,6 @@
             }
         }
 
-        function syncToFirebase() {
-            try {
-                if (!currentUser || !window.firebase) return;
-                const { database, ref, set } = window.firebase;
-                const dataRef = ref(database, `apps/NaturesNest/${currentUser.role}/${currentUser.pin}`);
-
-                // Upload entire db to Firebase
-                set(dataRef, db)
-                    .then(() => {
-                        console.log('✓ Synced to Firebase');
-                        updateSyncStatus('✓ Synced to cloud', 'success');
-                    })
-                    .catch(error => {
-                        console.error('Firebase sync error:', error);
-                        updateSyncStatus('⚠ Cloud sync failed', 'error');
-                    });
-            } catch (e) {
-                console.error('Firebase sync error:', e);
-                updateSyncStatus('⚠ Cloud sync failed', 'error');
-            }
-        }
-
         // MODAL FUNCTIONS
         function showVoucherInvoiceModal(htmlContent) {
             const modal = document.getElementById('voucherInvoiceModal');
@@ -2331,7 +2309,8 @@
                             console.log('📱 Detected remote change, syncing...');
                             Object.assign(db, remoteData);
                             lastSyncedData = remoteString;
-                            renderDashboard();
+                            updateDashboard();
+                            renderBookings();
                             updateSyncStatus('✓ Updated from cloud', 'success');
                         }
                     }
@@ -2356,10 +2335,11 @@
                             // Merge: keep local changes but sync deletions from other devices
                             Object.assign(db, remoteData);
 
-                            updateSyncStatus('✓ Real-time sync active', 'success');
-                            renderDashboard();
+                            updateSyncStatus('✓ Synced from cloud', 'success');
+                            updateDashboard();
+                            renderBookings();
                             resolve(true);
-                            console.log('✓ Real-time listener active');
+                            console.log('✓ Real-time listener detected change');
                         } else {
                             resolve(false);
                         }
