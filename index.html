@@ -924,7 +924,7 @@
     <!-- Firebase SDK -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, set, onValue, get } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
         // Firebase Configuration
         const firebaseConfig = {
@@ -942,7 +942,7 @@
         const database = getDatabase(app);
 
         // Store Firebase instance globally
-        window.firebase = { app, database, ref, set, onValue };
+        window.firebase = { app, database, ref, set, onValue, get };
         console.log("✓ Firebase initialized");
     </script>
 </head>
@@ -2027,9 +2027,12 @@
             document.getElementById('mainApp').style.display = 'block';
             document.getElementById('userInfo').textContent = currentUser.name + ' (' + currentUser.role + ')';
             loadFromLocalStorage();
+            loadFromFirebase(); // Set up real-time listener
+            startSyncPolling(); // Start polling for updates every 2 seconds
             updateDashboard();
             renderMonthlySummary();
             renderBookings();
+            console.log('✓ Real-time sync started');
         }
 
         function logout() {
@@ -2290,17 +2293,52 @@
         }
 
         // Firebase Sync Functions
+        let lastSyncedData = JSON.stringify(db);
+
         async function syncToFirebase() {
             try {
                 if (!window.firebase || !currentUser) return;
                 const { database, ref, set } = window.firebase;
                 const dataRef = ref(database, `apps/NaturesNest/${currentUser.role}/${currentUser.pin}`);
                 await set(dataRef, db);
-                updateSyncStatus('✓ Synced to Firebase', 'success');
+                lastSyncedData = JSON.stringify(db);
+                console.log('✓ Uploaded to Firebase');
+                updateSyncStatus('✓ Synced to cloud', 'success');
             } catch (e) {
                 console.error('Firebase sync error:', e);
                 updateSyncStatus('⚠ Firebase sync failed', 'error');
             }
+        }
+
+        // Poll for updates every 2 seconds
+        async function startSyncPolling() {
+            if (window.syncPollingActive) return;
+            window.syncPollingActive = true;
+
+            setInterval(async () => {
+                if (!window.firebase || !currentUser) return;
+                try {
+                    const { database, ref, get } = window.firebase;
+                    const dataRef = ref(database, `apps/NaturesNest/${currentUser.role}/${currentUser.pin}`);
+                    const snapshot = await get(dataRef);
+
+                    if (snapshot.exists()) {
+                        const remoteData = snapshot.val();
+                        const remoteString = JSON.stringify(remoteData);
+
+                        // If remote data changed, update locally
+                        if (remoteString !== lastSyncedData) {
+                            console.log('📱 Detected remote change, syncing...');
+                            Object.assign(db, remoteData);
+                            lastSyncedData = remoteString;
+                            renderDashboard();
+                            updateSyncStatus('✓ Updated from cloud', 'success');
+                        }
+                    }
+                } catch (e) {
+                    console.error('Sync poll error:', e);
+                }
+            }, 2000); // Check every 2 seconds
         }
 
         async function loadFromFirebase() {
