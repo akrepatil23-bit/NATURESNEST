@@ -2352,7 +2352,6 @@
                     const unsubscribe = onValue(dataRef, (snapshot) => {
                         if (snapshot.exists()) {
                             const remoteData = snapshot.val();
-                            const localData = JSON.parse(localStorage.getItem('nln_db') || '{}');
 
                             // Merge: keep local changes but sync deletions from other devices
                             Object.assign(db, remoteData);
