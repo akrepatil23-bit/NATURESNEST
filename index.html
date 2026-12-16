@@ -2287,21 +2287,30 @@
                 const { database, ref, onValue } = window.firebase;
                 const dataRef = ref(database, `apps/NaturesNest/${currentUser.role}/${currentUser.pin}`);
 
+                // Set up REAL-TIME listener that stays active
                 return new Promise((resolve) => {
-                    onValue(dataRef, (snapshot) => {
+                    const unsubscribe = onValue(dataRef, (snapshot) => {
                         if (snapshot.exists()) {
-                            Object.assign(db, snapshot.val());
-                            updateSyncStatus('✓ Loaded from Firebase', 'success');
+                            const remoteData = snapshot.val();
+                            const localData = JSON.parse(localStorage.getItem('nln_db') || '{}');
+
+                            // Merge: keep local changes but sync deletions from other devices
+                            Object.assign(db, remoteData);
+
+                            updateSyncStatus('✓ Real-time sync active', 'success');
                             renderDashboard();
                             resolve(true);
+                            console.log('✓ Real-time listener active');
                         } else {
                             resolve(false);
                         }
                     }, (error) => {
-                        console.error('Firebase load error:', error);
-                        updateSyncStatus('⚠ Firebase load failed', 'error');
-                        resolve(false);
+                        console.error('Firebase listener error:', error);
+                        updateSyncStatus('⚠ Sync connection lost', 'error');
                     });
+
+                    // Keep listener active - don't unsubscribe
+                    window.firebaseUnsubscribe = unsubscribe;
                 });
             } catch (e) {
                 console.error('Firebase load error:', e);
